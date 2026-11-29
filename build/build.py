@@ -491,6 +491,11 @@ s = s.replace(k3, "(c.type==='compare' || (core.cmp||[]).length) ? '비교표'",
 k4 = "    if((c.links||[]).length) detail += `<div class=\"lbl\">📘 교재 노트</div>"
 assert s.count(k4) == 1, 'k4'
 s = s.replace(k4, "    { const rel = (c.related||[]).map(rid => cards.find(x=>x.id===rid)).filter(r => r && r.type!=='problem'); if(rel.length) detail += `<div class=\"lbl\">🔗 관련 개념</div><div class=\"chip-row\">${rel.map(r=>`<span class=\"chip related-chip\" onclick=\"readJump('${r.id}')\">${(r.type==='compare' || ((r.core||{}).cmp||[]).length)?'🔀 ':''}${esc(r.title)}</span>`).join('')}</div>`; }\n" + k4, 1)
+# 11/29: 간단 보기 정의 한 줄 · 🔍 어디서나 검색 (build/patch_search.py)
+import patch_search
+for _o, _n in patch_search.PAIRS:
+    assert _o in s, 'search ' + _o[:30]
+    s = s.replace(_o, _n, 1)
 open(out, 'w', encoding='utf-8').write(s)
 print('patched', len(patched), 'added', len(added))
 print('added:', ', '.join(added))
