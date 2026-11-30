@@ -171,3 +171,29 @@ DETAIL['kb_cmp_sync_async'] = [(_BCX, ['## 5. DRS', '### 마.'])]
 
 # ---- 11/28 매일 보강 ----
 DETAIL['ca_pollack'] = DETAIL.get('ca_pollack', []) + [('caos_hw_1106.md', ['# PART 4.']), ('caos_chip_1107.md', ['# PART 1.', '## 1-4.'])]
+
+# ---- 11/30 저녁 저장 — 오늘 공부 (02_정리MD 11/30) ----
+_SCM = '2026-11-30_IT경영_SCM·납기지연·CCM.md'
+_COST = '2026-11-30_SW_대가산정가이드.md'
+_MCX = '2026-11-30_디지털서비스_멀티클라우드·IaC·CMP.md'
+_OPS = '2026-11-30_디지털서비스_Ops통합비교.md'
+_REV = '2026-11-30_전과목_복습암기정리_141회형2회독.md'
+DETAIL['kb_supplychain'] = [(_SCM, ['# SCM'])]
+DETAIL['kb_ai_inventory'] = [(_SCM, ['# SCM', '### AI 기반'])]
+DETAIL['kb_cmp_safety_optimal'] = [(_SCM, ['# SCM', '## 6.'])]
+DETAIL['kb_delaylaw'] = [(_SCM, ['# 납기 지연'])]
+DETAIL['kb_ccm'] = [(_SCM, ['# 납기 지연'])]
+DETAIL['kb_cmp_cpm_ccm'] = [(_SCM, ['# 납기 지연', '## 4.'])]
+DETAIL['kb_swcost'] = [(_COST, ['# SW사업'])]
+DETAIL['kb_ismpcost'] = [(_COST, ['# SW사업', '### ISMP 수립비 산정 절차'])]
+DETAIL['kb_cmp_costmethod'] = [(_COST, ['# SW사업', '### 산정 방식'])]
+DETAIL['kb_cloudagnostic'] = [(_MCX, ['# 멀티클라우드'])]
+DETAIL['kb_iac'] = [(_MCX, ['# 멀티클라우드', '### Terraform'])]
+DETAIL['kb_cloudmgmt'] = [(_MCX, ['# 멀티클라우드', '### CMP'])]
+DETAIL['kb_clouddr'] = [(_MCX, ['# 멀티클라우드', '### HA·DR'])]
+DETAIL['kb_cmp_as_aa'] = [(_MCX, ['# 멀티클라우드', '### DB 구성'])]
+DETAIL['kb_finops'] = [(_OPS, ['# Ops', '### FinOps']), (_MCX, ['# 멀티클라우드'])]
+DETAIL['kb_ops'] = [(_OPS, ['# Ops'])]
+DETAIL['kb_stp'] = [(_REV, ['## E.'])]
+DETAIL['w141_multicloud'] = DETAIL.get('w141_multicloud', []) + [(_MCX, ['# 멀티클라우드'])]
+DETAIL['c1788317660742'] = DETAIL.get('c1788317660742', []) + [(_OPS, ['# Ops'])]

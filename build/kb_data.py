@@ -431,3 +431,9 @@ TOPICS = [t for t in TOPICS if t['id'] not in _UPD_P] + TOPICS_P_FIX + TOPICS_P_
 for _t in TOPICS:
     if _t['id'] in _REL_P:
         _t['related'] = list(dict.fromkeys(list(_t.get('related') or []) + _REL_P[_t['id']]))
+# 11/30 저녁 저장 — 오늘 공부(SCM·AI 재고·납기 지연·CCM·대가산정·ISMP 수립비·Cloud Agnostic·IaC·CMP·클라우드 DR·FinOps·Ops 통합·STP + 멀티클라우드 보강) · 매일 보강(warn 옛 기록 정리 10장)
+from kb_v18_q import TOPICS_Q_NEW, TOPICS_Q_UPD, TOPICS_Q_FIX, UPD_IDS as _UPD_Q, RELATED_ADD as _REL_Q
+TOPICS = [t for t in TOPICS if t['id'] not in _UPD_Q] + TOPICS_Q_UPD + TOPICS_Q_FIX + TOPICS_Q_NEW
+for _t in TOPICS:
+    if _t['id'] in _REL_Q:
+        _t['related'] = list(dict.fromkeys(list(_t.get('related') or []) + _REL_Q[_t['id']]))
