@@ -1753,6 +1753,12 @@ function copyToday(){
 }
 const TB_MAP = {"w141_servicemodel": ["교재_DS", "https://docs.google.com/document/d/16ifPWsEtq7SEwIhKu5-8moU5lRYILHZ3KTmvkc6PyiE/edit"], "kb_agentic": ["교재_DS", "https://docs.google.com/document/d/16ifPWsEtq7SEwIhKu5-8moU5lRYILHZ3KTmvkc6PyiE/edit"], "kb_mas": ["교재_DS", "https://docs.google.com/document/d/16ifPWsEtq7SEwIhKu5-8moU5lRYILHZ3KTmvkc6PyiE/edit"], "kb_physical": ["교재_DS", "https://docs.google.com/document/d/16ifPWsEtq7SEwIhKu5-8moU5lRYILHZ3KTmvkc6PyiE/edit"], "kb_serverless": ["교재_DS", "https://docs.google.com/document/d/16ifPWsEtq7SEwIhKu5-8moU5lRYILHZ3KTmvkc6PyiE/edit"], "kb_aidc": ["교재_DS", "https://docs.google.com/document/d/16ifPWsEtq7SEwIhKu5-8moU5lRYILHZ3KTmvkc6PyiE/edit"], "kb_allreduce": ["교재_DS", "https://docs.google.com/document/d/16ifPWsEtq7SEwIhKu5-8moU5lRYILHZ3KTmvkc6PyiE/edit"], "kb_zerotrust": ["교재_보안", "https://docs.google.com/document/d/1e7F9zqf-XnfyBc5v9-iwfr8pJuK1K0yX1cRhhScwl6U/edit"], "kb_n2sf": ["교재_보안", "https://docs.google.com/document/d/1e7F9zqf-XnfyBc5v9-iwfr8pJuK1K0yX1cRhhScwl6U/edit"], "kb_pseudo_steps": ["교재_보안", "https://docs.google.com/document/d/1e7F9zqf-XnfyBc5v9-iwfr8pJuK1K0yX1cRhhScwl6U/edit"], "kb_pseudo_tech": ["교재_보안", "https://docs.google.com/document/d/1e7F9zqf-XnfyBc5v9-iwfr8pJuK1K0yX1cRhhScwl6U/edit"], "kb_mpc": ["교재_보안", "https://docs.google.com/document/d/1e7F9zqf-XnfyBc5v9-iwfr8pJuK1K0yX1cRhhScwl6U/edit"], "kb_zkp": ["교재_보안", "https://docs.google.com/document/d/1e7F9zqf-XnfyBc5v9-iwfr8pJuK1K0yX1cRhhScwl6U/edit"], "kb_pbd": ["교재_보안", "https://docs.google.com/document/d/1e7F9zqf-XnfyBc5v9-iwfr8pJuK1K0yX1cRhhScwl6U/edit"], "kb_safezone": ["교재_보안", "https://docs.google.com/document/d/1e7F9zqf-XnfyBc5v9-iwfr8pJuK1K0yX1cRhhScwl6U/edit"], "kb_leak_case": ["교재_보안", "https://docs.google.com/document/d/1e7F9zqf-XnfyBc5v9-iwfr8pJuK1K0yX1cRhhScwl6U/edit"], "kb_sbom": ["교재_보안", "https://docs.google.com/document/d/1e7F9zqf-XnfyBc5v9-iwfr8pJuK1K0yX1cRhhScwl6U/edit"], "kb_supply": ["교재_보안", "https://docs.google.com/document/d/1e7F9zqf-XnfyBc5v9-iwfr8pJuK1K0yX1cRhhScwl6U/edit"], "sec_cmp_isms": ["교재_보안", "https://docs.google.com/document/d/1e7F9zqf-XnfyBc5v9-iwfr8pJuK1K0yX1cRhhScwl6U/edit"], "sec_ismsp_criteria": ["교재_보안", "https://docs.google.com/document/d/1e7F9zqf-XnfyBc5v9-iwfr8pJuK1K0yX1cRhhScwl6U/edit"], "ca_cxl": ["교재_DS", "https://docs.google.com/document/d/16ifPWsEtq7SEwIhKu5-8moU5lRYILHZ3KTmvkc6PyiE/edit"]};
 
+const RECENT_BAKED = {"ver": "v19-20261130", "ids": ["kb_supplychain", "kb_ai_inventory", "kb_cmp_safety_optimal", "kb_delaylaw", "kb_ccm", "kb_cmp_cpm_ccm", "kb_swcost", "kb_ismpcost", "kb_cmp_costmethod", "kb_cloudagnostic", "kb_iac", "kb_cloudmgmt", "kb_clouddr", "kb_cmp_as_aa", "kb_finops", "kb_ops", "kb_stp", "w141_multicloud", "sec_cmp_symasym", "kb_he_dp_sdg", "kb_pet_abbr", "kb_iso20000", "kb_pagerepl", "net2_slicing", "kb_sws", "kb_sla_public", "kb_sla_metric", "kb_pseudo_steps"]};
+function recentIds(){
+  let r = RECENT_BAKED;
+  try{ const st = JSON.parse(localStorage.getItem('gisulsa_recent')||'null'); if(st && st.ver && st.ids && st.ver > r.ver) r = st; }catch(e){}
+  return new Set(r.ids||[]);
+}
 const UPDATE_URL = 'https://raw.githubusercontent.com/sinaehan-cmd/gisulsa-study/main/app/update.json';
 function pullUpdate(manual){
   if(!manual){ try{ if(localStorage.getItem('gisulsa_upd_day')===localDate()) return; }catch(e){} }
@@ -1765,6 +1771,7 @@ function pullUpdate(manual){
     Object.keys(u.patch||{}).forEach(id=>{ const c = have[id]; if(!c) return; const before = JSON.stringify([c.core, c.detailHtml, c.related]); applyKbPatch(c, u.patch[id]); if(JSON.stringify([c.core, c.detailHtml, c.related])!==before) touched++; });
     Object.keys(u.imp||{}).forEach(id=>{ if(have[id]) have[id].imp = u.imp[id]; });
     Object.assign(TB_MAP, u.tb||{});
+    if(u.recent && u.recent.ids){ try{ localStorage.setItem('gisulsa_recent', JSON.stringify(u.recent)); }catch(e){} }
     saveCards();
     if(added || touched){ render(); showToast('✅ 새 카드 '+added+'장 · 보강 '+touched+'장 받았어요'); }
     else if(manual) showToast('이미 최신이에요 👍');
@@ -1958,6 +1965,7 @@ function readPool(){
     if(readFilter==='warn') return !!getCore(c).warn;
     if(readFilter==='kb') return !!(c.core && c.core.kbTag);
     if(readFilter==='top') return c.imp==='최상' || c.imp==='상';
+    if(readFilter==='recent') return recentIds().has(c.id);
     return true;
   });
 }
@@ -2034,7 +2042,7 @@ function renderRead(){
           <button class="subject-chip ${readSubject==='all'?'active':''}" onclick="setReadSubject('all')">전 과목</button>
           ${subs.map(s=>`<button class="subject-chip ${readSubject===s?'active':''}" onclick="setReadSubject('${s}')">${ts.includes(s)?'⭐ ':''}${s}</button>`).join('')}
         </div>
-        <div class="read-filter">${f('kb','📌 키워드판')}${f('top','⭐ 최상·상')}${f('all','전체')}${f('weak','🌱🌿 약한 것')}${f('new','안 본 것')}${f('warn','⚠ 고질병')}<button class="${readHide?'on':''}" onclick="toggleHide()">${readHide?'🙈 가리기 켬':'🙈 가리기'}</button><button onclick="cycleView()">👁 ${VIEW_NAME[readView]}</button><button onclick="copyToday()">📋 오늘 결과 복사</button></div>
+        <div class="read-filter">${f('recent','🆕 최근 받은 것')}${f('kb','📌 키워드판')}${f('top','⭐ 최상·상')}${f('all','전체')}${f('weak','🌱🌿 약한 것')}${f('new','안 본 것')}${f('warn','⚠ 고질병')}<button class="${readHide?'on':''}" onclick="toggleHide()">${readHide?'🙈 가리기 켬':'🙈 가리기'}</button><button onclick="cycleView()">👁 ${VIEW_NAME[readView]}</button><button onclick="copyToday()">📋 오늘 결과 복사</button></div>
         <div class="read-prog" id="readProg">${readProgHtml()}</div>
       </div>
       ${pool.length ? pool.map(rcardHtml).join('') : `<div class="empty">여기엔 카드가 없어요 🎉</div>`}

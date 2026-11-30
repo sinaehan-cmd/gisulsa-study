@@ -437,3 +437,5 @@ TOPICS = [t for t in TOPICS if t['id'] not in _UPD_Q] + TOPICS_Q_UPD + TOPICS_Q_
 for _t in TOPICS:
     if _t['id'] in _REL_Q:
         _t['related'] = list(dict.fromkeys(list(_t.get('related') or []) + _REL_Q[_t['id']]))
+# 🆕 최근 받은 것 필터: 그날 저녁 저장에서 추가·보강한 카드 id (매일 저녁 저장이 새로 덮어쓴다)
+RECENT = [t['id'] for t in TOPICS_Q_NEW + TOPICS_Q_UPD + TOPICS_Q_FIX]

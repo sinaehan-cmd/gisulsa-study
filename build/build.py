@@ -2,6 +2,10 @@ import os
 import sys, re, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kb_data import TOPICS
+try:
+    from kb_data import RECENT
+except ImportError:
+    RECENT = []
 from detail_map import DETAIL
 import markdown, os
 SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'src')
@@ -318,9 +322,9 @@ s = s.replace('v18', 'v19', 0)
 old_head = "<span class=\"r-title\">${c.type==='compare'?'🔀 ':''}${esc(c.title)}</span>"
 assert old_head in s, 'head'
 s = s.replace(old_head, old_head + "${c.imp ? `<span class=\"imp imp${IMP_RANK_JS[c.imp]}\">${c.imp}</span>` : ''}", 1)
-s = s.replace("${f('kb','📌 키워드판')}", "${f('kb','📌 키워드판')}${f('top','⭐ 최상·상')}", 1)
+s = s.replace("${f('kb','📌 키워드판')}", "${f('recent','🆕 최근 받은 것')}${f('kb','📌 키워드판')}${f('top','⭐ 최상·상')}", 1)
 s = s.replace("    if(readFilter==='kb') return !!(c.core && c.core.kbTag);",
-              "    if(readFilter==='kb') return !!(c.core && c.core.kbTag);\n    if(readFilter==='top') return c.imp==='최상' || c.imp==='상';", 1)
+              "    if(readFilter==='kb') return !!(c.core && c.core.kbTag);\n    if(readFilter==='top') return c.imp==='최상' || c.imp==='상';\n    if(readFilter==='recent') return recentIds().has(c.id);", 1)
 ob = '<button onclick="cycleView()">👁 ${VIEW_NAME[readView]}</button>'
 assert ob in s, 'viewbtn'
 s = s.replace(ob, ob + '<button onclick="copyToday()">📋 오늘 결과 복사</button>', 1)
@@ -363,9 +367,16 @@ s = s.replace(".reveal-btn {", """.gc-list { margin: 4px 0 0; padding-left: 20px
 # ---------- 🔄 새 내용 받기: 앱이 깃에서 update.json을 가져와 합침 ----------
 UPDATE_URL = 'https://raw.githubusercontent.com/sinaehan-cmd/gisulsa-study/main/app/update.json'
 _new_ids = [t['id'] for t in TOPICS if t.get('new')]
-_upd = {'ver': DATA_VER_STR, 'cards': [by_id[i] for i in _new_ids], 'patch': PATCH, 'imp': IMP_MAP, 'tb': TB_MAP}
+_recent = {'ver': DATA_VER_STR, 'ids': [i for i in dict.fromkeys(RECENT) if i in by_id]}
+_upd = {'ver': DATA_VER_STR, 'cards': [by_id[i] for i in _new_ids], 'patch': PATCH, 'imp': IMP_MAP, 'tb': TB_MAP, 'recent': _recent}
 open(os.path.join(os.path.dirname(os.path.abspath(out)), 'update.json'), 'w', encoding='utf-8').write(json.dumps(_upd, ensure_ascii=False))
 pull_js = """
+const RECENT_BAKED = """ + json.dumps(_recent, ensure_ascii=False) + """;
+function recentIds(){
+  let r = RECENT_BAKED;
+  try{ const st = JSON.parse(localStorage.getItem('gisulsa_recent')||'null'); if(st && st.ver && st.ids && st.ver > r.ver) r = st; }catch(e){}
+  return new Set(r.ids||[]);
+}
 const UPDATE_URL = '""" + UPDATE_URL + """';
 function pullUpdate(manual){
   if(!manual){ try{ if(localStorage.getItem('gisulsa_upd_day')===localDate()) return; }catch(e){} }
@@ -378,6 +389,7 @@ function pullUpdate(manual){
     Object.keys(u.patch||{}).forEach(id=>{ const c = have[id]; if(!c) return; const before = JSON.stringify([c.core, c.detailHtml, c.related]); applyKbPatch(c, u.patch[id]); if(JSON.stringify([c.core, c.detailHtml, c.related])!==before) touched++; });
     Object.keys(u.imp||{}).forEach(id=>{ if(have[id]) have[id].imp = u.imp[id]; });
     Object.assign(TB_MAP, u.tb||{});
+    if(u.recent && u.recent.ids){ try{ localStorage.setItem('gisulsa_recent', JSON.stringify(u.recent)); }catch(e){} }
     saveCards();
     if(added || touched){ render(); showToast('✅ 새 카드 '+added+'장 · 보강 '+touched+'장 받았어요'); }
     else if(manual) showToast('이미 최신이에요 👍');
