@@ -508,6 +508,11 @@ import patch_search
 for _o, _n in patch_search.PAIRS:
     assert _o in s, 'search ' + _o[:30]
     s = s.replace(_o, _n, 1)
+# 12/01: 🗂 카드 탭 숨김 · 검색/관련 개념 → 📖 읽기에서 카드 하나 펼침 (build/patch_focus.py)
+import patch_focus
+for _o, _n in patch_focus.PAIRS:
+    assert s.count(_o) == 1, 'focus ' + _o[:40]
+    s = s.replace(_o, _n, 1)
 open(out, 'w', encoding='utf-8').write(s)
 print('patched', len(patched), 'added', len(added))
 print('added:', ', '.join(added))
