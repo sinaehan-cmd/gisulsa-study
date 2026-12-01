@@ -146,6 +146,22 @@ for cid in DETAIL:
         by_id[cid]['links'] = card_links(cid)
         PATCH[cid] = {'detailOnly': True, 'detail': '', 'links': by_id[cid]['links']}
 
+# 12/02: 🔗 관련 개념 양방향 — A → B만 적혀 있어도 B 카드에 A를 자동으로 붙인다
+_READ = ('concept', 'compare')
+_rev = 0
+for c in cards:
+    if c.get('type') not in _READ: continue
+    for r in list(c.get('related') or []):
+        t = by_id.get(r)
+        if not t or t.get('type') not in _READ or t['id'] == c['id']: continue
+        if c['id'] not in (t.get('related') or []):
+            t['related'] = list(t.get('related') or []) + [c['id']]
+            _rev += 1
+            p = PATCH.get(t['id'])
+            if p is not None and 'detailOnly' not in p:
+                p['related'] = list(t['related'])
+print('related reverse links added', _rev)
+
 
 # ---------- 학원 중요도(최상·상·중·하) ----------
 import csv as _csv

@@ -210,3 +210,10 @@ DETAIL['kb_iso25010'] = [(_REQ, ['## 6. 요구사항 품질속성', '### 6-1.'])
 DETAIL['kb_perfreq'] = [(_REQ, ['## 6. 요구사항 품질속성', '### 6-3.'])]
 DETAIL['kb_ai_req'] = [(_REQ, ['## 9. AI 프로젝트 요구사항 관리'])]
 DETAIL['kb_drift_cmp'] = [(_REQ, ['## 9. AI 프로젝트 요구사항 관리', '### 드리프트 구분'])]
+# 12/02: 그림 들어간 교재 HTML(구글 드라이브) 링크 — 맨 앞에 붙임 (links.json)
+_REQH = '2026-12-01_SW_요구공학.html'
+for _cid in ['c1787810039684','kb_srs','kb_rtm','kb_cmp_trace_dir','kb_reqmgmt','kb_req_elicit','kb_iso25010','kb_perfreq','kb_ai_req','kb_drift_cmp']:
+    DETAIL[_cid] = [(_REQH, [])] + DETAIL.get(_cid, [])
+_MCH = '2026-11-30_디지털서비스_멀티클라우드_통합_아키텍처.html'
+for _cid in ['w141_multicloud','kb_cloudagnostic','kb_iac','kb_cloudmgmt','kb_clouddr','kb_cmp_as_aa']:
+    DETAIL[_cid] = [(_MCH, [])] + DETAIL.get(_cid, [])
