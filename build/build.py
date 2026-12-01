@@ -513,6 +513,11 @@ import patch_focus
 for _o, _n in patch_focus.PAIRS:
     assert s.count(_o) == 1, 'focus ' + _o[:40]
     s = s.replace(_o, _n, 1)
+# 12/01: 폰 보기 개선 (build/patch_mobile.py)
+import patch_mobile
+for _o, _n in patch_mobile.PAIRS:
+    assert s.count(_o) == 1, 'mobile ' + _o[:40]
+    s = s.replace(_o, _n, 1)
 open(out, 'w', encoding='utf-8').write(s)
 print('patched', len(patched), 'added', len(added))
 print('added:', ', '.join(added))

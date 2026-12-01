@@ -335,6 +335,23 @@ table.outline th:first-child { white-space: nowrap; }
 .s-why { font-size: 11px; color: #a05a00; margin-left: 6px; }
 .focus-bar { background: #fff6e0; border-radius: 10px; padding: 8px 10px; margin: 6px 0; font-size: 13px; font-weight: 700; color: #7a4b00; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .focus-bar button { border: 0; background: #2b2b2b; color: #fff; border-radius: 8px; padding: 6px 10px; font-size: 13px; font-family: inherit; }
+
+.read-top { position: static !important; }
+.read-filter { flex-wrap: nowrap !important; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 2px; }
+.read-filter button { white-space: nowrap; flex: 0 0 auto; }
+.read-top.focus .subject-row, .read-top.focus .read-filter, .read-top.focus .read-prog { display: none; }
+#searchFab { display: none !important; }
+.focus-bar { position: sticky; top: 56px; z-index: 4; }
+.focus-bar span { flex: 1 1 auto; text-align: center; }
+@media (max-width: 640px) {
+  .kb-tbl, .kb-tbl tbody, .kb-tbl tr, .kb-tbl th, .kb-tbl td { display: block; width: auto !important; }
+  .kb-tbl tr { padding: 8px 0; border-bottom: 1px dashed #e3e1d8; }
+  .kb-tbl th { white-space: normal !important; font-size: 11.5px; color: #8a887f; padding: 0 0 2px !important; }
+  .kb-tbl td { border-bottom: 0 !important; padding: 1px 0 !important; font-size: 14.5px; }
+  .kb-tbl .kb-desc { font-size: 13px; color: #5f5e5a; margin-top: 2px; }
+  .cmp-tbl tr.cmp-head { display: none; }
+  .cmp-tbl td::before { content: attr(data-h) " · "; font-weight: 700; color: #a05a00; font-size: 12px; }
+}
 </style>
 </head>
 <body>
@@ -1792,7 +1809,7 @@ try{ readHide = localStorage.getItem('gisulsa_hide')==='1'; }catch(e){}
 function revealCard(id){ revealed[id] = true; const c = cards.find(x=>x.id===id); const el = document.getElementById('rc_'+id); if(el && c) el.outerHTML = rcardHtml(c); }
 function kbHtml(core, desc){
   if(!core.kb || !core.kb.length) return '';
-  if((core.cmp||[]).length) return `<table class="kb-tbl cmp-tbl"><tr><th>구분</th>${core.cmp.map(h=>`<th class="cmp-h">${esc(h)}</th>`).join('')}</tr>${core.kb.map(r=>`<tr><th>${esc(r[0])}</th>${core.cmp.map((h,i)=>`<td>${esc(r[i+1]||'')}</td>`).join('')}</tr>`).join('')}</table>`;
+  if((core.cmp||[]).length) return `<table class="kb-tbl cmp-tbl"><tr class="cmp-head"><th>구분</th>${core.cmp.map(h=>`<th class="cmp-h">${esc(h)}</th>`).join('')}</tr>${core.kb.map(r=>`<tr><th>${esc(r[0])}</th>${core.cmp.map((h,i)=>`<td data-h="${esc(h)}">${esc(r[i+1]||'')}</td>`).join('')}</tr>`).join('')}</table>`;
   const three = !!desc && core.kb.some(r=>r[2]);
   return `<table class="kb-tbl">${core.kb.map(r=>`<tr><th>${esc(r[0])}</th><td><b>${esc(r[1])}</b>${three && r[2] ? `<div class="kb-desc">${esc(r[2])}</div>` : ''}</td></tr>`).join('')}</table>`;
 }
@@ -1898,7 +1915,7 @@ function gardenOf(s){
 // ---------- 화면 ----------
 function modeBarHtml(){
   const b = (m,l) => `<button class="mode-btn ${appMode===m?'on':''}" onclick="setMode('${m}')">${l}</button>`;
-  return `<div class="mode-bar">${b('home','🏠 오늘')}${b('read','📖 읽기')}<button class="mode-btn upd-btn" onclick="pullUpdate(true)" title="새 내용 받기">🔄</button></div><div style="text-align:right;font-size:11px;color:#999;margin:-4px 6px 4px">앱 버전 ${APP_VER}</div>`;
+  return `<div class="mode-bar">${b('home','🏠 오늘')}${b('read','📖 읽기')}<button class="mode-btn upd-btn" onclick="pullUpdate(true)" title="새 내용 받기">🔄</button><button class="mode-btn upd-btn" onclick="openSearch()" title="검색">🔍</button></div><div style="text-align:right;font-size:11px;color:#999;margin:-4px 6px 4px">앱 버전 ${APP_VER}</div>`;
 }
 function setMode(m){ flushNote(); backBtn(false); readFocus = null; if(m!==appMode) navPush(); appMode = m; if(m==='read' && !readSubject) readSubject = todaySubs()[0] || subjectsWithCards()[0]; render(); window.scrollTo(0,0); }
 function goRead(s, f){ backBtn(false); readFocus = null; if(appMode!=='read') navPush(); appMode = 'read'; if(s) readSubject = s; else if(!readSubject) readSubject = todaySubs()[0] || 'all'; if(f){ readFilter = f; if(f!=='all') readSubject = 'all'; } render(); window.scrollTo(0,0); }
@@ -2040,12 +2057,12 @@ function renderRead(){
   app.innerHTML = `
     ${modeBarHtml()}
     <div class="read-wrap">
-      <div class="read-top">
+      <div class="read-top${readFocus ? ' focus' : ''}">
         <div class="subject-row" style="padding:4px 0 0">
           <button class="subject-chip ${readSubject==='all'?'active':''}" onclick="setReadSubject('all')">전 과목</button>
           ${subs.map(s=>`<button class="subject-chip ${readSubject===s?'active':''}" onclick="setReadSubject('${s}')">${ts.includes(s)?'⭐ ':''}${s}</button>`).join('')}
         </div>
-        ${readFocus ? `<div class="focus-bar">🔍 찾은 카드 하나만 보는 중 <button onclick="clearFocus()">✕ 목록 보기</button></div>` : ''}<div class="read-filter">${f('recent','🆕 최근 받은 것')}${f('kb','📌 키워드판')}${f('top','⭐ 최상·상')}${f('all','전체')}${f('weak','🌱🌿 약한 것')}${f('new','안 본 것')}${f('warn','⚠ 고질병')}<button class="${readHide?'on':''}" onclick="toggleHide()">${readHide?'🙈 가리기 켬':'🙈 가리기'}</button><button onclick="cycleView()">👁 ${VIEW_NAME[readView]}</button><button onclick="copyToday()">📋 오늘 결과 복사</button></div>
+        ${readFocus ? `<div class="focus-bar"><button onclick="history.back()">← 돌아가기</button><span>🔍 찾은 카드</span><button onclick="clearFocus()">✕ 목록</button></div>` : ''}<div class="read-filter">${f('recent','🆕 최근 받은 것')}${f('kb','📌 키워드판')}${f('top','⭐ 최상·상')}${f('all','전체')}${f('weak','🌱🌿 약한 것')}${f('new','안 본 것')}${f('warn','⚠ 고질병')}<button class="${readHide?'on':''}" onclick="toggleHide()">${readHide?'🙈 가리기 켬':'🙈 가리기'}</button><button onclick="cycleView()">👁 ${VIEW_NAME[readView]}</button><button onclick="copyToday()">📋 오늘 결과 복사</button></div>
         <div class="read-prog" id="readProg">${readProgHtml()}</div>
       </div>
       ${pool.length ? pool.map(rcardHtml).join('') : `<div class="empty">여기엔 카드가 없어요 🎉</div>`}
@@ -2094,7 +2111,7 @@ function openCardFromRead(id){
   if(fc.type==='problem'){ appMode = 'cards'; jumpToRelated(id); }
   else { readFocus = id; openDetail[id] = true; appMode = 'read'; render(); }
   window.scrollTo(0,0);
-  backBtn(true);
+  backBtn(fc.type==='problem');
 }
 let _popT = null;
 function popEmoji(e){
@@ -2194,7 +2211,7 @@ function pickSearch(id){
   navPush({mode: appMode, y: window.scrollY, focus: readFocus});
   if(fc.type==='problem'){ appMode = 'cards'; jumpToRelated(id); }
   else { readFocus = id; openDetail[id] = true; appMode = 'read'; render(); }
-  window.scrollTo(0,0); backBtn(true);
+  window.scrollTo(0,0); backBtn(fc.type==='problem');
   const b = document.getElementById('backFab'); if(b) b.textContent = '← 돌아가기';
 }
 (function(){ const b = document.createElement('button'); b.id='searchFab'; b.title='검색'; b.textContent='🔍'; b.onclick=openSearch; document.body.appendChild(b);
