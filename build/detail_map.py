@@ -197,3 +197,16 @@ DETAIL['kb_ops'] = [(_OPS, ['# Ops'])]
 DETAIL['kb_stp'] = [(_REV, ['## E.'])]
 DETAIL['w141_multicloud'] = DETAIL.get('w141_multicloud', []) + [(_MCX, ['# 멀티클라우드'])]
 DETAIL['c1788317660742'] = DETAIL.get('c1788317660742', []) + [(_OPS, ['# Ops'])]
+# 12/01 저녁 저장 — SW 요구공학
+_REQ = '2026-12-01_SW_요구공학.md'
+_TB1201 = '2026-12-01_SW_교재20261201_구글문서.md'
+DETAIL['c1787810039684'] = DETAIL.get('c1787810039684', []) + [(_REQ, ['## 2. 요구사항과 요구공학']), (_REQ, ['## 4. 요구사항 개발 프로세스']), (_TB1201, ['# A. 깊게 ① 소프트웨어 요구공학'])]
+DETAIL['kb_srs'] = [(_REQ, ['## 5. 요구사항 명세서']), (_TB1201, ['# A. 깊게 ① 소프트웨어 요구공학'])]
+DETAIL['kb_rtm'] = [(_REQ, ['## 8. RTM']), (_TB1201, ['# B. 깊게 ② 요구사항 추적표 RTM'])]
+DETAIL['kb_cmp_trace_dir'] = [(_REQ, ['## 8. RTM', '### 8-1.']), (_TB1201, ['# B. 깊게 ② 요구사항 추적표 RTM'])]
+DETAIL['kb_reqmgmt'] = [(_REQ, ['## 7. 요구사항 관리']), (_TB1201, ['# A. 깊게 ① 소프트웨어 요구공학'])]
+DETAIL['kb_req_elicit'] = [(_REQ, ['## 3. 요구사항 수집기법'])]
+DETAIL['kb_iso25010'] = [(_REQ, ['## 6. 요구사항 품질속성', '### 6-1.'])]
+DETAIL['kb_perfreq'] = [(_REQ, ['## 6. 요구사항 품질속성', '### 6-3.'])]
+DETAIL['kb_ai_req'] = [(_REQ, ['## 9. AI 프로젝트 요구사항 관리'])]
+DETAIL['kb_drift_cmp'] = [(_REQ, ['## 9. AI 프로젝트 요구사항 관리', '### 드리프트 구분'])]
