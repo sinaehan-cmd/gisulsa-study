@@ -217,3 +217,13 @@ for _cid in ['c1787810039684','kb_srs','kb_rtm','kb_cmp_trace_dir','kb_reqmgmt',
 _MCH = '2026-11-30_디지털서비스_멀티클라우드_통합_아키텍처.html'
 for _cid in ['w141_multicloud','kb_cloudagnostic','kb_iac','kb_cloudmgmt','kb_clouddr','kb_cmp_as_aa']:
     DETAIL[_cid] = [(_MCH, [])] + DETAIL.get(_cid, [])
+# 12/02 저녁 저장 — SW 형상관리 (그림 HTML 맨 앞)
+_SCM = '2026-12-02_SW_형상관리.md'
+_SCMH = '2026-12-02_SW_형상관리.html'
+_TB1202 = '2026-12-02_SW_교재20261202_구글문서.md'
+DETAIL['kb_scm'] = [(_SCMH, []), (_SCM, ['# 소프트웨어 형상관리']), (_TB1202, [])] + DETAIL.get('kb_scm', [])
+DETAIL['kb_baseline'] = [(_SCMH, []), (_SCM, ['# 소프트웨어 형상관리', '## 4.']), (_TB1202, [])]
+DETAIL['kb_cmp_baseline_ver'] = [(_SCMH, []), (_SCM, ['# 소프트웨어 형상관리', '## 4.', '### 기준선 vs 버전']), (_TB1202, [])]
+DETAIL['kb_cmp_fca_pca'] = [(_SCMH, []), (_SCM, ['# 소프트웨어 형상관리', '## 5.'])]
+DETAIL['kb_ftr'] = [(_SCMH, []), (_SCM, ['# 소프트웨어 형상관리', '## 6.']), (_TB1202, [])]
+DETAIL['kb_cmp_ftr_audit'] = [(_SCMH, []), (_SCM, ['# 소프트웨어 형상관리', '## 6.', '### FTR vs 형상감사']), (_TB1202, [])]
