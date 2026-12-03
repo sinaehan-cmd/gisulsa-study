@@ -449,5 +449,11 @@ TOPICS = [t for t in TOPICS if t['id'] not in _UPD_S] + TOPICS_S_UPD + TOPICS_S_
 for _t in TOPICS:
     if _t['id'] in _REL_S:
         _t['related'] = list(dict.fromkeys(list(_t.get('related') or []) + _REL_S[_t['id']]))
+# 12/03 저녁 저장 — 오늘 공부(SW 품질보증 묶음: SQA·QM·QA vs QC·V&V·프로세스 vs 제품 품질·인스펙션·인스펙션 vs 워크스루·좋은 SW 4특징·보안 품질·품질 측정지표 + SW 생명주기 단계별 산출물·기준선·FTR vs CCB + ISO 25010·품질비용·FTR 보강) · 매일 보강(대상 없음)
+from kb_v18_t import TOPICS_T_NEW, TOPICS_T_UPD, TOPICS_T_FIX, UPD_IDS as _UPD_T, RELATED_ADD as _REL_T
+TOPICS = [t for t in TOPICS if t['id'] not in _UPD_T] + TOPICS_T_UPD + TOPICS_T_FIX + TOPICS_T_NEW
+for _t in TOPICS:
+    if _t['id'] in _REL_T:
+        _t['related'] = list(dict.fromkeys(list(_t.get('related') or []) + _REL_T[_t['id']]))
 # 🆕 최근 받은 것 필터: 그날 저녁 저장에서 추가·보강한 카드 id (매일 저녁 저장이 새로 덮어쓴다)
-RECENT = [t['id'] for t in TOPICS_S_NEW + TOPICS_S_UPD + TOPICS_S_FIX]
+RECENT = [t['id'] for t in TOPICS_T_NEW + TOPICS_T_UPD + TOPICS_T_FIX]

@@ -227,3 +227,15 @@ DETAIL['kb_cmp_baseline_ver'] = [(_SCMH, []), (_SCM, ['# 소프트웨어 형상�
 DETAIL['kb_cmp_fca_pca'] = [(_SCMH, []), (_SCM, ['# 소프트웨어 형상관리', '## 5.'])]
 DETAIL['kb_ftr'] = [(_SCMH, []), (_SCM, ['# 소프트웨어 형상관리', '## 6.']), (_TB1202, [])]
 DETAIL['kb_cmp_ftr_audit'] = [(_SCMH, []), (_SCM, ['# 소프트웨어 형상관리', '## 6.', '### FTR vs 형상감사']), (_TB1202, [])]
+# 12/03 저녁 저장 — SW 품질보증 묶음 (그림 HTML 맨 앞) · SW 생명주기 단계별 산출물·기준선
+_QAH = '2026-12-03_SW_품질보증.html'
+_LC = '2026-12-03_SW_생명주기산출물기준선.md'
+for _cid in ['kb_sqa','kb_qm','kb_cmp_qa_qc','kb_cmp_vv','kb_cmp_proc_prod_q','kb_inspection','kb_cmp_insp_walk','kb_good_sw','kb_sec_quality','kb_q_metric']:
+    DETAIL[_cid] = [(_QAH, [])] + DETAIL.get(_cid, [])
+for _cid in ['kb_sqa','kb_cmp_qa_qc','kb_cmp_proc_prod_q']:
+    DETAIL[_cid] = DETAIL[_cid] + [(_TB1202, [])]
+DETAIL['kb_iso25010'] = [(_QAH, [])] + DETAIL.get('kb_iso25010', [])
+DETAIL['c1787715347166'] = [(_QAH, [])] + DETAIL.get('c1787715347166', [])
+DETAIL['kb_sdlc_artifacts'] = [(_LC, ['# SW 생명주기']), (_SCM, ['# 소프트웨어 형상관리', '## 4.'])]
+DETAIL['kb_cmp_ftr_ccb'] = [(_LC, ['# SW 생명주기', '## 3.']), (_SCM, ['# 소프트웨어 형상관리'])]
+DETAIL['kb_ftr'] = DETAIL.get('kb_ftr', []) + [(_LC, ['# SW 생명주기', '## 3.']), (_QAH, [])]
