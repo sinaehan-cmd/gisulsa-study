@@ -239,3 +239,15 @@ DETAIL['c1787715347166'] = [(_QAH, [])] + DETAIL.get('c1787715347166', [])
 DETAIL['kb_sdlc_artifacts'] = [(_LC, ['# SW 생명주기']), (_SCM, ['# 소프트웨어 형상관리', '## 4.'])]
 DETAIL['kb_cmp_ftr_ccb'] = [(_LC, ['# SW 생명주기', '## 3.']), (_SCM, ['# 소프트웨어 형상관리'])]
 DETAIL['kb_ftr'] = DETAIL.get('kb_ftr', []) + [(_LC, ['# SW 생명주기', '## 3.']), (_QAH, [])]
+# 12/05 저녁 저장 — 12/04 무중단 배포·CI/CD (그림 HTML 맨 앞) · RTM 보강 · 12/03 품질보증 MD 링크
+_ZDH = 'SW_플랫폼엔지니어링-무중단배포-Ops확장_학습교재_20261204_개정판.html'
+_ZDM = '2026-12-04_SW_무중단배포·CICD.md'
+_TB1203 = '교재_20261203 (SW공학)'
+for _cid in ['kb_zdd','kb_cmp_deploy','kb_cmp_rproxy_lb','kb_cmp_canary_ab']:
+    DETAIL[_cid] = [(_ZDH, []), (_ZDM, []), (_TB1203, [])]
+for _cid in ['kb_cicd','kb_cmp_cicd']:
+    DETAIL[_cid] = [(_ZDH, []), (_ZDM, [])]
+DETAIL['kb_rtm'] = DETAIL.get('kb_rtm', []) + [(_ZDM, [])]
+_QAM = '2026-12-03_SW_품질보증.md'
+for _cid in ['kb_sqa','kb_qm','kb_cmp_qa_qc','kb_cmp_vv','kb_cmp_proc_prod_q','c1787715347166']:
+    DETAIL[_cid] = DETAIL.get(_cid, []) + [(_QAM, [])]
