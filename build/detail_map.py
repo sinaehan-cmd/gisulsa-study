@@ -251,3 +251,9 @@ DETAIL['kb_rtm'] = DETAIL.get('kb_rtm', []) + [(_ZDM, [])]
 _QAM = '2026-12-03_SW_품질보증.md'
 for _cid in ['kb_sqa','kb_qm','kb_cmp_qa_qc','kb_cmp_vv','kb_cmp_proc_prod_q','c1787715347166']:
     DETAIL[_cid] = DETAIL.get(_cid, []) + [(_QAM, [])]
+# 12/06 저녁 저장 — 12/05 SW 아키텍처 분석 · 11/27 애자일 MD(감리 복원) → 스크럼 · 11/30 MD(STP 보완) → STP
+_ARM = '2026-12-05_SW_아키텍처분석.md'
+for _cid in ['kb_sw_arch','kb_41view','kb_atam','kb_cmp_view_style','kb_cmp_atam_cbam','kb_cmp_test_code_cov']:
+    DETAIL[_cid] = [(_ARM, []), ('핵심암기 모음', [])]
+DETAIL['c1787726527324'] = DETAIL.get('c1787726527324', []) + [('2026-11-27_SW_애자일·스크럼.md', [])]
+DETAIL['kb_stp'] = DETAIL.get('kb_stp', []) + [('2026-11-30_IT경영_SCM·납기지연·CCM.md', [])]
