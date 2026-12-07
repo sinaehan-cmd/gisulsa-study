@@ -467,5 +467,11 @@ TOPICS = [t for t in TOPICS if t['id'] not in _UPD_V] + TOPICS_V_UPD + TOPICS_V_
 for _t in TOPICS:
     if _t['id'] in _REL_V:
         _t['related'] = list(dict.fromkeys(list(_t.get('related') or []) + _REL_V[_t['id']]))
+# 12/07 저녁 저장 — 오늘 공부(DS ① 클라우드 기초·가상화: DaaS · VDI vs DaaS · 하이퍼바이저 · VM vs 컨테이너 · 스토리지 가상화 · PaaS vs FaaS · 멀티 vs 하이브리드 · HPA vs VPA vs CA + Service/Deployment Model · 쿠버네티스 · 멀티클라우드 보강) · 매일 보강(대상 없음)
+from kb_v18_w import TOPICS_W_NEW, TOPICS_W_UPD, TOPICS_W_FIX, UPD_IDS as _UPD_W, RELATED_ADD as _REL_W
+TOPICS = [t for t in TOPICS if t['id'] not in _UPD_W] + TOPICS_W_UPD + TOPICS_W_FIX + TOPICS_W_NEW
+for _t in TOPICS:
+    if _t['id'] in _REL_W:
+        _t['related'] = list(dict.fromkeys(list(_t.get('related') or []) + _REL_W[_t['id']]))
 # 🆕 최근 받은 것 필터: 그날 저녁 저장에서 추가·보강한 카드 id (매일 저녁 저장이 새로 덮어쓴다)
-RECENT = [t['id'] for t in TOPICS_V_NEW + TOPICS_V_UPD + TOPICS_V_FIX]
+RECENT = [t['id'] for t in TOPICS_W_NEW + TOPICS_W_UPD + TOPICS_W_FIX]

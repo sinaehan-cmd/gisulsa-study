@@ -257,3 +257,12 @@ for _cid in ['kb_sw_arch','kb_41view','kb_atam','kb_cmp_view_style','kb_cmp_atam
     DETAIL[_cid] = [(_ARM, []), ('핵심암기 모음', [])]
 DETAIL['c1787726527324'] = DETAIL.get('c1787726527324', []) + [('2026-11-27_SW_애자일·스크럼.md', [])]
 DETAIL['kb_stp'] = DETAIL.get('kb_stp', []) + [('2026-11-30_IT경영_SCM·납기지연·CCM.md', [])]
+# 12/07 저녁 저장 — DS ① 클라우드 기초·가상화 · 12/06 품질보증·요구공학 복습 MD → SQA·QA vs QC·요구공학
+_CLM = '2026-12-07_디지털서비스_클라우드·멀티클라우드·쿠버네티스.md'
+_TB1207 = '교재_20261207 (디지털서비스)'
+for _cid in ['kb_daas','kb_cmp_vdi_daas','kb_cmp_hypervisor','kb_cmp_vm_container','kb_storage_virt','kb_cmp_paas_faas','kb_cmp_multi_hybrid','kb_cmp_hpa_vpa_ca']:
+    DETAIL[_cid] = [(_CLM, []), (_TB1207, [])]
+for _cid in ['w141_servicemodel','w141_deploymodel','w141_k8s','w141_multicloud','w141_cmp_cloudmodel']:
+    DETAIL[_cid] = [(_CLM, []), (_TB1207, [])] + DETAIL.get(_cid, [])
+for _cid in ['kb_sqa','kb_cmp_qa_qc','c1787810039684']:
+    DETAIL[_cid] = DETAIL.get(_cid, []) + [('2026-12-06_SW_품질보증·요구공학복습.md', [])]
