@@ -266,3 +266,5 @@ for _cid in ['w141_servicemodel','w141_deploymodel','w141_k8s','w141_multicloud'
     DETAIL[_cid] = [(_CLM, []), (_TB1207, [])] + DETAIL.get(_cid, [])
 for _cid in ['kb_sqa','kb_cmp_qa_qc','c1787810039684']:
     DETAIL[_cid] = DETAIL.get(_cid, []) + [('2026-12-06_SW_품질보증·요구공학복습.md', [])]
+# 12/07 밤 학생 요청 — 멀티클라우드 카드 📘 교재는 그림 HTML 두 개만 (12/07 · 11/30)
+DETAIL['w141_multicloud'] = [('2026-12-07_디지털서비스_클라우드·멀티클라우드·쿠버네티스.html', []), (_MCH, [])]
