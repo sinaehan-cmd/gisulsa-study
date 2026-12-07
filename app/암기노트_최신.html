@@ -341,7 +341,10 @@ table.outline th:first-child { white-space: nowrap; }
 .read-filter button { white-space: nowrap; flex: 0 0 auto; }
 .read-top.focus .subject-row, .read-top.focus .read-filter, .read-top.focus .read-prog { display: none; }
 #searchFab { display: none !important; }
-.focus-bar { position: sticky; top: 56px; z-index: 4; }
+/* 12/07: 위 메뉴(🏠 📖 🔄 🔍)는 아래로 내리면 숨고, 위로 조금 올리면 다시 보임 — 폰에서 내용 칸 넓게 */
+.mode-bar { transition: transform .2s ease; }
+body.top-hide .mode-bar { transform: translateY(-110%); }
+.focus-bar { position: static; }
 .focus-bar span { flex: 1 1 auto; text-align: center; }
 @media (max-width: 640px) {
   .kb-tbl, .kb-tbl tbody, .kb-tbl tr, .kb-tbl th, .kb-tbl td { display: block; width: auto !important; }
@@ -1779,6 +1782,7 @@ function recentIds(){
   return new Set(r.ids||[]);
 }
 const UPDATE_URL = 'https://raw.githubusercontent.com/sinaehan-cmd/gisulsa-study/main/app/update.json';
+(function(){ let lastY = window.scrollY; window.addEventListener('scroll', function(){ const y = window.scrollY; if(y < 60 || y < lastY - 8) document.body.classList.remove('top-hide'); else if(y > lastY + 8) document.body.classList.add('top-hide'); if(Math.abs(y-lastY) > 8 || y < 60) lastY = y; }, {passive:true}); })();
 function pullUpdate(manual){
   if(!manual){ try{ if(localStorage.getItem('gisulsa_upd_day')===localDate()) return; }catch(e){} }
   if(manual) showToast('🔄 새 내용 확인 중…');

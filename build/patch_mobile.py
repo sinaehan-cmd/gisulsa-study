@@ -5,7 +5,10 @@ CSS = """
 .read-filter button { white-space: nowrap; flex: 0 0 auto; }
 .read-top.focus .subject-row, .read-top.focus .read-filter, .read-top.focus .read-prog { display: none; }
 #searchFab { display: none !important; }
-.focus-bar { position: sticky; top: 56px; z-index: 4; }
+/* 12/07: 위 메뉴(🏠 📖 🔄 🔍)는 아래로 내리면 숨고, 위로 조금 올리면 다시 보임 — 폰에서 내용 칸 넓게 */
+.mode-bar { transition: transform .2s ease; }
+body.top-hide .mode-bar { transform: translateY(-110%); }
+.focus-bar { position: static; }
 .focus-bar span { flex: 1 1 auto; text-align: center; }
 @media (max-width: 640px) {
   .kb-tbl, .kb-tbl tbody, .kb-tbl tr, .kb-tbl th, .kb-tbl td { display: block; width: auto !important; }
@@ -29,4 +32,7 @@ PAIRS = [
     ('title="새 내용 받기">🔄</button>', 'title="새 내용 받기">🔄</button><button class="mode-btn upd-btn" onclick="openSearch()" title="검색">🔍</button>'),
     ('<table class="kb-tbl cmp-tbl"><tr><th>구분</th>', '<table class="kb-tbl cmp-tbl"><tr class="cmp-head"><th>구분</th>'),
     ("${core.cmp.map((h,i)=>`<td>${esc(r[i+1]||'')}</td>`).join('')}", "${core.cmp.map((h,i)=>`<td data-h=\"${esc(h)}\">${esc(r[i+1]||'')}</td>`).join('')}"),
+    # 12/07: 아래로 스크롤하면 위 메뉴 숨김, 위로 올리면 다시 보임
+    ("function pullUpdate(manual){",
+     "(function(){ let lastY = window.scrollY; window.addEventListener('scroll', function(){ const y = window.scrollY; if(y < 60 || y < lastY - 8) document.body.classList.remove('top-hide'); else if(y > lastY + 8) document.body.classList.add('top-hide'); if(Math.abs(y-lastY) > 8 || y < 60) lastY = y; }, {passive:true}); })();\nfunction pullUpdate(manual){"),
 ]
