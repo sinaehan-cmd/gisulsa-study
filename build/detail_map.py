@@ -268,3 +268,12 @@ for _cid in ['kb_sqa','kb_cmp_qa_qc','c1787810039684']:
     DETAIL[_cid] = DETAIL.get(_cid, []) + [('2026-12-06_SW_품질보증·요구공학복습.md', [])]
 # 12/07 밤 학생 요청 — 멀티클라우드 카드 📘 교재는 그림 HTML 두 개만 (12/07 · 11/30)
 DETAIL['w141_multicloud'] = [('2026-12-07_디지털서비스_클라우드·멀티클라우드·쿠버네티스.html', []), (_MCH, [])]
+# 12/08 저녁 저장 — DS ② 클라우드 네이티브·운영
+_D08 = '2026-12-08_디지털서비스_쿠버네티스·오토스케일링·민첩성.md'
+_TB1208 = '교재_20261208 (디지털서비스)'
+DETAIL['kb_autoscaling'] = [(_D08, []), (_TB1208, [])]
+DETAIL['kb_durable_agility'] = [(_D08, [])] + DETAIL.get('kb_gartner27', [])
+for _cid in ['kb_cloudnative','kb_cn_security','kb_cmp_lift_native']:
+    DETAIL[_cid] = [(_TB1208, [])]
+DETAIL['kb_serverless'] = [(_TB1208, [])] + DETAIL.get('kb_serverless', [])
+DETAIL['w141_k8s'] = [(_D08, [])] + DETAIL.get('w141_k8s', [])
