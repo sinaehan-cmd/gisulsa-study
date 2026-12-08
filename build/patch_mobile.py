@@ -9,6 +9,12 @@ CSS = """
 .mode-bar { transition: transform .2s ease; }
 body.top-hide .mode-bar { transform: translateY(-110%); }
 .focus-bar { position: static; }
+/* 12/08: 폰·태블릿을 가로로 돌리면 가운데 좁은 칸(480px) 대신 화면 너비에 맞춰 보기 */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+@media (orientation: landscape) and (pointer: coarse) {
+  .app, .bottom-bar { max-width: none; }
+  .app { padding-left: 8px; padding-right: 8px; }
+}
 .focus-bar span { flex: 1 1 auto; text-align: center; }
 @media (max-width: 640px) {
   .kb-tbl, .kb-tbl tbody, .kb-tbl tr, .kb-tbl th, .kb-tbl td { display: block; width: auto !important; }

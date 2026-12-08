@@ -345,6 +345,12 @@ table.outline th:first-child { white-space: nowrap; }
 .mode-bar { transition: transform .2s ease; }
 body.top-hide .mode-bar { transform: translateY(-110%); }
 .focus-bar { position: static; }
+/* 12/08: 폰·태블릿을 가로로 돌리면 가운데 좁은 칸(480px) 대신 화면 너비에 맞춰 보기 */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+@media (orientation: landscape) and (pointer: coarse) {
+  .app, .bottom-bar { max-width: none; }
+  .app { padding-left: 8px; padding-right: 8px; }
+}
 .focus-bar span { flex: 1 1 auto; text-align: center; }
 @media (max-width: 640px) {
   .kb-tbl, .kb-tbl tbody, .kb-tbl tr, .kb-tbl th, .kb-tbl td { display: block; width: auto !important; }
@@ -1683,8 +1689,8 @@ function importBackup(input){
 
 
 // ================= v18: 읽기 모드 · 정원 · 퀘스트 · 스트릭 =================
-const APP_VER = 'v19-20261207';
-const DATA_VER = 'v19-20261207';
+const APP_VER = 'v19-20261208';
+const DATA_VER = 'v19-20261208';
 const CARDS_KEY = 'gisulsa_cards_v18';
 const PROG_KEY = 'gisulsa_prog_v1';
 let appMode = 'home';          // home | read | cards
@@ -1775,7 +1781,7 @@ function copyToday(){
 }
 const TB_MAP = {"w141_servicemodel": ["교재_DS", "https://docs.google.com/document/d/16ifPWsEtq7SEwIhKu5-8moU5lRYILHZ3KTmvkc6PyiE/edit"], "kb_agentic": ["교재_DS", "https://docs.google.com/document/d/16ifPWsEtq7SEwIhKu5-8moU5lRYILHZ3KTmvkc6PyiE/edit"], "kb_mas": ["교재_DS", "https://docs.google.com/document/d/16ifPWsEtq7SEwIhKu5-8moU5lRYILHZ3KTmvkc6PyiE/edit"], "kb_physical": ["교재_DS", "https://docs.google.com/document/d/16ifPWsEtq7SEwIhKu5-8moU5lRYILHZ3KTmvkc6PyiE/edit"], "kb_serverless": ["교재_DS", "https://docs.google.com/document/d/16ifPWsEtq7SEwIhKu5-8moU5lRYILHZ3KTmvkc6PyiE/edit"], "kb_aidc": ["교재_DS", "https://docs.google.com/document/d/16ifPWsEtq7SEwIhKu5-8moU5lRYILHZ3KTmvkc6PyiE/edit"], "kb_allreduce": ["교재_DS", "https://docs.google.com/document/d/16ifPWsEtq7SEwIhKu5-8moU5lRYILHZ3KTmvkc6PyiE/edit"], "kb_zerotrust": ["교재_보안", "https://docs.google.com/document/d/1e7F9zqf-XnfyBc5v9-iwfr8pJuK1K0yX1cRhhScwl6U/edit"], "kb_n2sf": ["교재_보안", "https://docs.google.com/document/d/1e7F9zqf-XnfyBc5v9-iwfr8pJuK1K0yX1cRhhScwl6U/edit"], "kb_pseudo_steps": ["교재_보안", "https://docs.google.com/document/d/1e7F9zqf-XnfyBc5v9-iwfr8pJuK1K0yX1cRhhScwl6U/edit"], "kb_pseudo_tech": ["교재_보안", "https://docs.google.com/document/d/1e7F9zqf-XnfyBc5v9-iwfr8pJuK1K0yX1cRhhScwl6U/edit"], "kb_mpc": ["교재_보안", "https://docs.google.com/document/d/1e7F9zqf-XnfyBc5v9-iwfr8pJuK1K0yX1cRhhScwl6U/edit"], "kb_zkp": ["교재_보안", "https://docs.google.com/document/d/1e7F9zqf-XnfyBc5v9-iwfr8pJuK1K0yX1cRhhScwl6U/edit"], "kb_pbd": ["교재_보안", "https://docs.google.com/document/d/1e7F9zqf-XnfyBc5v9-iwfr8pJuK1K0yX1cRhhScwl6U/edit"], "kb_safezone": ["교재_보안", "https://docs.google.com/document/d/1e7F9zqf-XnfyBc5v9-iwfr8pJuK1K0yX1cRhhScwl6U/edit"], "kb_leak_case": ["교재_보안", "https://docs.google.com/document/d/1e7F9zqf-XnfyBc5v9-iwfr8pJuK1K0yX1cRhhScwl6U/edit"], "kb_sbom": ["교재_보안", "https://docs.google.com/document/d/1e7F9zqf-XnfyBc5v9-iwfr8pJuK1K0yX1cRhhScwl6U/edit"], "kb_supply": ["교재_보안", "https://docs.google.com/document/d/1e7F9zqf-XnfyBc5v9-iwfr8pJuK1K0yX1cRhhScwl6U/edit"], "sec_cmp_isms": ["교재_보안", "https://docs.google.com/document/d/1e7F9zqf-XnfyBc5v9-iwfr8pJuK1K0yX1cRhhScwl6U/edit"], "sec_ismsp_criteria": ["교재_보안", "https://docs.google.com/document/d/1e7F9zqf-XnfyBc5v9-iwfr8pJuK1K0yX1cRhhScwl6U/edit"], "ca_cxl": ["교재_DS", "https://docs.google.com/document/d/16ifPWsEtq7SEwIhKu5-8moU5lRYILHZ3KTmvkc6PyiE/edit"]};
 
-const RECENT_BAKED = {"ver": "v19-20261207", "ids": ["kb_daas", "kb_cmp_vdi_daas", "kb_cmp_hypervisor", "kb_cmp_vm_container", "kb_storage_virt", "kb_cmp_paas_faas", "kb_cmp_multi_hybrid", "kb_cmp_hpa_vpa_ca", "w141_servicemodel", "w141_deploymodel", "w141_k8s", "w141_multicloud"]};
+const RECENT_BAKED = {"ver": "v19-20261208", "ids": ["kb_daas", "kb_cmp_vdi_daas", "kb_cmp_hypervisor", "kb_cmp_vm_container", "kb_storage_virt", "kb_cmp_paas_faas", "kb_cmp_multi_hybrid", "kb_cmp_hpa_vpa_ca", "w141_servicemodel", "w141_deploymodel", "w141_k8s", "w141_multicloud"]};
 function recentIds(){
   let r = RECENT_BAKED;
   try{ const st = JSON.parse(localStorage.getItem('gisulsa_recent')||'null'); if(st && st.ver && st.ids && st.ver > r.ver) r = st; }catch(e){}
