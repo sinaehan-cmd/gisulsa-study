@@ -479,5 +479,11 @@ TOPICS = [t for t in TOPICS if t['id'] not in _UPD_X] + TOPICS_X_UPD + TOPICS_X_
 for _t in TOPICS:
     if _t['id'] in _REL_X:
         _t['related'] = list(dict.fromkeys(list(_t.get('related') or []) + _REL_X[_t['id']]))
+# 12/08 밤 학생 요청 — DS 블록체인 미리 넣기(저장 방식 비교 · CBDC · NFT · 스마트 컨트랙트 · DeFi · 스테이블코인 · 토큰증권 + 블록체인·합의·퍼블릭 vs 프라이빗 두음 보강)
+from kb_v18_y import TOPICS_Y_NEW, TOPICS_Y_UPD, TOPICS_Y_FIX, UPD_IDS as _UPD_Y, RELATED_ADD as _REL_Y
+TOPICS = [t for t in TOPICS if t['id'] not in _UPD_Y] + TOPICS_Y_UPD + TOPICS_Y_FIX + TOPICS_Y_NEW
+for _t in TOPICS:
+    if _t['id'] in _REL_Y:
+        _t['related'] = list(dict.fromkeys(list(_t.get('related') or []) + _REL_Y[_t['id']]))
 # 🆕 최근 받은 것 필터: 그날 저녁 저장에서 추가·보강한 카드 id (매일 저녁 저장이 새로 덮어쓴다)
-RECENT = [t['id'] for t in TOPICS_X_NEW + TOPICS_X_UPD + TOPICS_X_FIX]
+RECENT = [t['id'] for t in TOPICS_X_NEW + TOPICS_X_UPD + TOPICS_X_FIX + TOPICS_Y_NEW + TOPICS_Y_UPD + TOPICS_Y_FIX]

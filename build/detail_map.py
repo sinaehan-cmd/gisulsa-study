@@ -277,3 +277,9 @@ for _cid in ['kb_cloudnative','kb_cn_security','kb_cmp_lift_native']:
     DETAIL[_cid] = [(_TB1208, [])]
 DETAIL['kb_serverless'] = [(_TB1208, [])] + DETAIL.get('kb_serverless', [])
 DETAIL['w141_k8s'] = [(_D08, [])] + DETAIL.get('w141_k8s', [])
+# 12/08 밤 — 블록체인 1시간 정리 (Claude, 깃 링크)
+_BCM = '2026-12-08_디지털서비스_블록체인_1시간정리.md'
+for _cid in ['kb_bc_storage_cmp','kb_cbdc','kb_nft','kb_smart_contract','kb_defi','kb_stablecoin','kb_sto']:
+    DETAIL[_cid] = [(_BCM, [])]
+for _cid in ['w141_blockchain','w141_consensus','w141_cmp_blockchain']:
+    DETAIL[_cid] = DETAIL.get(_cid, []) + [(_BCM, [])]
