@@ -28,6 +28,7 @@ Claude가 매일 공부한 내용을 모아 **암기노트 앱**을 새로 만�
 pip install markdown
 python3 build/build.py app/암기노트_v18_원본.html app/암기노트_최신.html v19-YYYYMMDD
 ```
+build 전에 시트 '두음' 탭(A:E)을 `build/src/두음.csv`로 통째로 저장해 두면(12/09~) 새 두음이 🎮 두음 팡에도 들어감.
 → `app/암기노트_최신.html` · `app/update.json` · `app/두음게임.html` · `app/game_cards.json` 네 개가 바뀜. **네 개 다 커밋** (게임은 카드에서 문제를 뽑으므로 저녁 저장 때 같이 올라가야 공부한 게 게임에도 들어감)
 
 ## 규칙 (Claude·GPT)

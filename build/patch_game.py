@@ -56,7 +56,8 @@ def export(cards, ver):
         if cmp: it['h'] = ' / '.join(cmp)
         if c.get('imp'): it['imp'] = c['imp']
         items.append(it)
-    return {'ver': ver, 'cards': items}
+    dueum, skipped = dueum_topics()
+    return {'ver': ver, 'cards': items, 'dueum': dueum, 'dueumSkipped': skipped}
 
 
 def write(cards, ver, app_dir):
@@ -88,3 +89,40 @@ window.addEventListener('hashchange', openFromHash);
 setTimeout(openFromHash, 50);
 setTimeout(()=>pullUpdate(false), 800);"""),
 ]
+
+
+# 12/09: 두음 팡도 매일 늘게 — 시트 '두음' 탭 사본(build/src/두음.csv, 저녁 저장이 갱신)에서
+# GPT 게임에 아직 없는 두음을 골라 game_cards.json 'dueum'에 넣는다. 게임이 열 때 합침(시트 권한 없어도 됨)
+import csv
+SUBJ_MAP = {'경영': 'IT경영', 'SW': 'SW공학', 'PM': '프로젝트관리', 'DB': '데이터베이스', '공통': 'IT경영'}
+CODE_OK = re.compile(r'^[가-힣A-Za-z0-9]{1,12}$')
+
+
+def _seed_codes():
+    tpl = open(os.path.join(HERE, 'game', 'template.html'), encoding='utf-8').read()
+    m = re.search(r'<script id="seed" type="application/json">(.*?)</script>', tpl, re.S)
+    seed = json.loads(m.group(1))
+    return {x['code'] for t in seed['topics'] for x in t['mnemonics']}
+
+
+def dueum_topics():
+    path = os.path.join(HERE, 'src', '두음.csv')
+    if not os.path.exists(path):
+        return [], []
+    have = _seed_codes()
+    out, skipped = [], []
+    for r in csv.reader(open(path, encoding='utf-8-sig')):
+        r = (r + [''] * 5)[:5]
+        subj, topic, code, terms, memo = [x.strip() for x in r]
+        if not code or not terms or subj in ('과목', '규칙') or '확인 필요' in memo:
+            continue
+        c = re.sub(r'[\s·]', '', code)
+        ts = [x.strip() for x in re.split(r'\s+(?:·|→)\s+', terms) if x.strip()]
+        if c in have:
+            continue
+        if not CODE_OK.match(c) or len(c) != len(ts):
+            skipped.append(topic); continue
+        have.add(c)
+        out.append({'id': 'sheet-' + c, 'subject': SUBJ_MAP.get(subj, subj), 'title': topic, 'definition': '', 'blanks': [],
+                    'mnemonics': [{'label': topic, 'code': c, 'terms': ts}], 'keywords': []})
+    return out, skipped
