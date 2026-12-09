@@ -485,5 +485,14 @@ TOPICS = [t for t in TOPICS if t['id'] not in _UPD_Y] + TOPICS_Y_UPD + TOPICS_Y_
 for _t in TOPICS:
     if _t['id'] in _REL_Y:
         _t['related'] = list(dict.fromkeys(list(_t.get('related') or []) + _REL_Y[_t['id']]))
+# 12/09 저녁 저장 — 오늘 공부(DS ③ AI: 에이전틱 AI · MAS · 피지컬 AI · 멀티모달 LLM · 온톨로지) + 12/8 22시 이후 MD(IaC · 클라우드 스토리지 · ISO 27017:2026) · 매일 보강(대상 없음)
+from kb_v18_z import TOPICS_Z_NEW, TOPICS_Z_UPD, TOPICS_Z_FIX, UPD_IDS as _UPD_Z, RELATED_ADD as _REL_Z
+_OLD_REL_Z = {t['id']: list(t.get('related') or []) for t in TOPICS if t['id'] in _UPD_Z}
+for _t in TOPICS_Z_UPD + TOPICS_Z_FIX:
+    _t['related'] = list(dict.fromkeys(_OLD_REL_Z.get(_t['id'], []) + list(_t.get('related') or [])))
+TOPICS = [t for t in TOPICS if t['id'] not in _UPD_Z] + TOPICS_Z_UPD + TOPICS_Z_FIX + TOPICS_Z_NEW
+for _t in TOPICS:
+    if _t['id'] in _REL_Z:
+        _t['related'] = list(dict.fromkeys(list(_t.get('related') or []) + _REL_Z[_t['id']]))
 # 🆕 최근 받은 것 필터: 그날 저녁 저장에서 추가·보강한 카드 id (매일 저녁 저장이 새로 덮어쓴다)
-RECENT = [t['id'] for t in TOPICS_X_NEW + TOPICS_X_UPD + TOPICS_X_FIX + TOPICS_Y_NEW + TOPICS_Y_UPD + TOPICS_Y_FIX]
+RECENT = [t['id'] for t in TOPICS_Z_NEW + TOPICS_Z_UPD + TOPICS_Z_FIX]

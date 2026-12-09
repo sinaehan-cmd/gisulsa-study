@@ -283,3 +283,14 @@ for _cid in ['kb_bc_storage_cmp','kb_cbdc','kb_nft','kb_smart_contract','kb_defi
     DETAIL[_cid] = [(_BCM, [])]
 for _cid in ['w141_blockchain','w141_consensus','w141_cmp_blockchain']:
     DETAIL[_cid] = DETAIL.get(_cid, []) + [(_BCM, [])]
+# 12/09 저녁 저장 — DS ③ AI 서비스 + 12/8 22시 이후 MD(IaC·스토리지·ISO 27017:2026)
+_D09 = '2026-12-09_디지털서비스_에이전틱AI·다중에이전트·피지컬AI.md'
+_TB1209 = '교재_20261209 (디지털서비스)'
+for _cid in ['kb_agentic','kb_mas','kb_physical']:
+    DETAIL[_cid] = [(_D09, []), (_TB1209, [])] + DETAIL.get(_cid, [])
+DETAIL['kb_cmp_single_multi_agent'] = [(_D09, []), (_TB1209, [])]
+for _cid in ['kb_mllm','kb_ontology','kb_cmp_onto_rdb']:
+    DETAIL[_cid] = [(_D09, []), (_TB1209, [])]
+DETAIL['kb_iac'] = DETAIL.get('kb_iac', []) + [(_D08, []), (_TB1208, [])]
+DETAIL['kb_cmp_storage3'] = [(_D08, []), (_TB1208, [])]
+DETAIL['w141_iso27017'] = [(_D08, []), (_TB1208, [])] + DETAIL.get('w141_iso27017', [])
