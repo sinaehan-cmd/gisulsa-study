@@ -120,6 +120,11 @@ def dueum_topics():
         ts = [x.strip() for x in re.split(r'\s+(?:·|→)\s+', terms) if x.strip()]
         if c in have:
             continue
+        if len(c) != len(ts):  # 12/09 밤: '클래스·개체 / 객체 속성·…'처럼 붙은 · 와 / 로 쓴 풀이도 나눠 봄
+            ts2 = [x.strip() for x in re.split(r'\s*(?:·|→|/)\s*', terms) if x.strip()]
+            hit = sum(ch in t for ch, t in zip(c, ts2))
+            if len(c) == len(ts2) and not any('=' in t for t in ts2) and hit * 3 >= len(c) * 2:
+                ts = ts2
         if not CODE_OK.match(c) or len(c) != len(ts):
             skipped.append(topic); continue
         have.add(c)

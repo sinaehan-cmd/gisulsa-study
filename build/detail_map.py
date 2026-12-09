@@ -294,3 +294,10 @@ for _cid in ['kb_mllm','kb_ontology','kb_cmp_onto_rdb']:
 DETAIL['kb_iac'] = DETAIL.get('kb_iac', []) + [(_D08, []), (_TB1208, [])]
 DETAIL['kb_cmp_storage3'] = [(_D08, []), (_TB1208, [])]
 DETAIL['w141_iso27017'] = [(_D08, []), (_TB1208, [])] + DETAIL.get('w141_iso27017', [])
+# 12/09 밤 다시 저장 — 그림 HTML 맨 앞 · 퍼듀 · 디지털 트윈
+_D09H = '2026-12-09_디지털서비스_에이전틱AI·다중에이전트·피지컬AI.html'
+DETAIL['kb_purdue'] = [(_D09, [])]
+DETAIL['w141_digitaltwin'] = [(_D09, [])] + DETAIL.get('w141_digitaltwin', [])
+DETAIL['w141_cmp_dtmeta'] = [(_D09, [])] + DETAIL.get('w141_cmp_dtmeta', [])
+for _cid in ['kb_agentic','kb_mas','kb_physical','kb_cmp_single_multi_agent','kb_mllm','kb_ontology','kb_cmp_onto_rdb','kb_purdue','w141_digitaltwin','w141_cmp_dtmeta']:
+    DETAIL[_cid] = [(_D09H, [])] + DETAIL.get(_cid, [])
