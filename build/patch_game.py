@@ -72,6 +72,8 @@ def write(cards, ver, app_dir):
 
 # 암기노트 쪽: 🎮 버튼 + 주소 #card=id / #q=검색어 로 열기
 PAIRS = [
+    # 12/09: 🎮까지 버튼 5개라 '오늘'·'읽기' 글씨가 두 줄로 깨짐 → 아이콘만
+    ("${b('home','🏠 오늘')}${b('read','📖 읽기')}", "${b('home','🏠')}${b('read','📖')}"),
     ("""title="새 내용 받기">🔄</button><button class="mode-btn upd-btn" onclick="openSearch()" title="검색">🔍</button></div>""",
      """title="새 내용 받기">🔄</button><button class="mode-btn upd-btn" onclick="openSearch()" title="검색">🔍</button><button class="mode-btn upd-btn" onclick="window.open('두음게임.html','_blank')" title="두음 게임">🎮</button></div>"""),
     ("loadCards();\nsetTimeout(()=>pullUpdate(false), 800);",

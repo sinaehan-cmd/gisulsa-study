@@ -1689,8 +1689,8 @@ function importBackup(input){
 
 
 // ================= v18: 읽기 모드 · 정원 · 퀘스트 · 스트릭 =================
-const APP_VER = 'v19-20261209a';
-const DATA_VER = 'v19-20261209a';
+const APP_VER = 'v19-20261209b';
+const DATA_VER = 'v19-20261209b';
 const CARDS_KEY = 'gisulsa_cards_v18';
 const PROG_KEY = 'gisulsa_prog_v1';
 let appMode = 'home';          // home | read | cards
@@ -1781,7 +1781,7 @@ function copyToday(){
 }
 const TB_MAP = {"w141_servicemodel": ["교재_DS", "https://docs.google.com/document/d/16ifPWsEtq7SEwIhKu5-8moU5lRYILHZ3KTmvkc6PyiE/edit"], "kb_agentic": ["교재_DS", "https://docs.google.com/document/d/16ifPWsEtq7SEwIhKu5-8moU5lRYILHZ3KTmvkc6PyiE/edit"], "kb_mas": ["교재_DS", "https://docs.google.com/document/d/16ifPWsEtq7SEwIhKu5-8moU5lRYILHZ3KTmvkc6PyiE/edit"], "kb_physical": ["교재_DS", "https://docs.google.com/document/d/16ifPWsEtq7SEwIhKu5-8moU5lRYILHZ3KTmvkc6PyiE/edit"], "kb_serverless": ["교재_DS", "https://docs.google.com/document/d/16ifPWsEtq7SEwIhKu5-8moU5lRYILHZ3KTmvkc6PyiE/edit"], "kb_aidc": ["교재_DS", "https://docs.google.com/document/d/16ifPWsEtq7SEwIhKu5-8moU5lRYILHZ3KTmvkc6PyiE/edit"], "kb_allreduce": ["교재_DS", "https://docs.google.com/document/d/16ifPWsEtq7SEwIhKu5-8moU5lRYILHZ3KTmvkc6PyiE/edit"], "kb_zerotrust": ["교재_보안", "https://docs.google.com/document/d/1e7F9zqf-XnfyBc5v9-iwfr8pJuK1K0yX1cRhhScwl6U/edit"], "kb_n2sf": ["교재_보안", "https://docs.google.com/document/d/1e7F9zqf-XnfyBc5v9-iwfr8pJuK1K0yX1cRhhScwl6U/edit"], "kb_pseudo_steps": ["교재_보안", "https://docs.google.com/document/d/1e7F9zqf-XnfyBc5v9-iwfr8pJuK1K0yX1cRhhScwl6U/edit"], "kb_pseudo_tech": ["교재_보안", "https://docs.google.com/document/d/1e7F9zqf-XnfyBc5v9-iwfr8pJuK1K0yX1cRhhScwl6U/edit"], "kb_mpc": ["교재_보안", "https://docs.google.com/document/d/1e7F9zqf-XnfyBc5v9-iwfr8pJuK1K0yX1cRhhScwl6U/edit"], "kb_zkp": ["교재_보안", "https://docs.google.com/document/d/1e7F9zqf-XnfyBc5v9-iwfr8pJuK1K0yX1cRhhScwl6U/edit"], "kb_pbd": ["교재_보안", "https://docs.google.com/document/d/1e7F9zqf-XnfyBc5v9-iwfr8pJuK1K0yX1cRhhScwl6U/edit"], "kb_safezone": ["교재_보안", "https://docs.google.com/document/d/1e7F9zqf-XnfyBc5v9-iwfr8pJuK1K0yX1cRhhScwl6U/edit"], "kb_leak_case": ["교재_보안", "https://docs.google.com/document/d/1e7F9zqf-XnfyBc5v9-iwfr8pJuK1K0yX1cRhhScwl6U/edit"], "kb_sbom": ["교재_보안", "https://docs.google.com/document/d/1e7F9zqf-XnfyBc5v9-iwfr8pJuK1K0yX1cRhhScwl6U/edit"], "kb_supply": ["교재_보안", "https://docs.google.com/document/d/1e7F9zqf-XnfyBc5v9-iwfr8pJuK1K0yX1cRhhScwl6U/edit"], "sec_cmp_isms": ["교재_보안", "https://docs.google.com/document/d/1e7F9zqf-XnfyBc5v9-iwfr8pJuK1K0yX1cRhhScwl6U/edit"], "sec_ismsp_criteria": ["교재_보안", "https://docs.google.com/document/d/1e7F9zqf-XnfyBc5v9-iwfr8pJuK1K0yX1cRhhScwl6U/edit"], "ca_cxl": ["교재_DS", "https://docs.google.com/document/d/16ifPWsEtq7SEwIhKu5-8moU5lRYILHZ3KTmvkc6PyiE/edit"]};
 
-const RECENT_BAKED = {"ver": "v19-20261209a", "ids": ["kb_autoscaling", "kb_cloudnative", "kb_cn_security", "kb_durable_agility", "kb_cmp_lift_native", "kb_serverless", "w141_k8s", "kb_bc_storage_cmp", "kb_cbdc", "kb_nft", "kb_smart_contract", "kb_defi", "kb_stablecoin", "kb_sto", "w141_blockchain", "w141_consensus", "w141_cmp_blockchain"]};
+const RECENT_BAKED = {"ver": "v19-20261209b", "ids": ["kb_autoscaling", "kb_cloudnative", "kb_cn_security", "kb_durable_agility", "kb_cmp_lift_native", "kb_serverless", "w141_k8s", "kb_bc_storage_cmp", "kb_cbdc", "kb_nft", "kb_smart_contract", "kb_defi", "kb_stablecoin", "kb_sto", "w141_blockchain", "w141_consensus", "w141_cmp_blockchain"]};
 function recentIds(){
   let r = RECENT_BAKED;
   try{ const st = JSON.parse(localStorage.getItem('gisulsa_recent')||'null'); if(st && st.ver && st.ids && st.ver > r.ver) r = st; }catch(e){}
@@ -1925,7 +1925,7 @@ function gardenOf(s){
 // ---------- 화면 ----------
 function modeBarHtml(){
   const b = (m,l) => `<button class="mode-btn ${appMode===m?'on':''}" onclick="setMode('${m}')">${l}</button>`;
-  return `<div class="mode-bar">${b('home','🏠 오늘')}${b('read','📖 읽기')}<button class="mode-btn upd-btn" onclick="pullUpdate(true)" title="새 내용 받기">🔄</button><button class="mode-btn upd-btn" onclick="openSearch()" title="검색">🔍</button><button class="mode-btn upd-btn" onclick="window.open('두음게임.html','_blank')" title="두음 게임">🎮</button></div><div style="text-align:right;font-size:11px;color:#999;margin:-4px 6px 4px">앱 버전 ${APP_VER}</div>`;
+  return `<div class="mode-bar">${b('home','🏠')}${b('read','📖')}<button class="mode-btn upd-btn" onclick="pullUpdate(true)" title="새 내용 받기">🔄</button><button class="mode-btn upd-btn" onclick="openSearch()" title="검색">🔍</button><button class="mode-btn upd-btn" onclick="window.open('두음게임.html','_blank')" title="두음 게임">🎮</button></div><div style="text-align:right;font-size:11px;color:#999;margin:-4px 6px 4px">앱 버전 ${APP_VER}</div>`;
 }
 function setMode(m){ flushNote(); backBtn(false); readFocus = null; if(m!==appMode) navPush(); appMode = m; if(m==='read' && !readSubject) readSubject = todaySubs()[0] || subjectsWithCards()[0]; render(); window.scrollTo(0,0); }
 function goRead(s, f){ backBtn(false); readFocus = null; if(appMode!=='read') navPush(); appMode = 'read'; if(s) readSubject = s; else if(!readSubject) readSubject = todaySubs()[0] || 'all'; if(f){ readFilter = f; if(f!=='all') readSubject = 'all'; } render(); window.scrollTo(0,0); }
