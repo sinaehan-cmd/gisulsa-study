@@ -537,3 +537,12 @@ for _o, _n in patch_mobile.PAIRS:
 open(out, 'w', encoding='utf-8').write(s)
 print('patched', len(patched), 'added', len(added))
 print('added:', ', '.join(added))
+# 12/09: 🎮 두음 게임 — 정의·키워드 문제는 카드에서 뽑아 app/game_cards.json · app/두음게임.html (build/patch_game.py)
+import patch_game
+s = open(out, encoding='utf-8').read()
+for _o, _n in patch_game.PAIRS:
+    assert s.count(_o) == 1, 'game ' + _o[:40]
+    s = s.replace(_o, _n, 1)
+open(out, 'w', encoding='utf-8').write(s)
+_g = patch_game.write(cards, DATA_VER_STR, os.path.dirname(os.path.abspath(out)))
+print('game cards', len(_g['cards']), 'defs', sum(1 for c in _g['cards'] if c['d']), 'kw rows', sum(len(c['k']) for c in _g['cards']))
