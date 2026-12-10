@@ -546,3 +546,12 @@ for _o, _n in patch_game.PAIRS:
 open(out, 'w', encoding='utf-8').write(s)
 _g = patch_game.write(cards, DATA_VER_STR, os.path.dirname(os.path.abspath(out)))
 print('game cards', len(_g['cards']), 'defs', sum(1 for c in _g['cards'] if c['d']), 'kw rows', sum(len(c['k']) for c in _g['cards']))
+# 12/10: ✏️ 정의 빈칸 — build/defn_data.py → app/defn_cards.json · app/정의빈칸.html + 메뉴 ✏️ (build/patch_defn.py)
+import patch_defn
+s = open(out, encoding='utf-8').read()
+for _o, _n in patch_defn.PAIRS:
+    assert s.count(_o) == 1, 'defn ' + _o[:40]
+    s = s.replace(_o, _n, 1)
+open(out, 'w', encoding='utf-8').write(s)
+_d = patch_defn.write(cards, DATA_VER_STR, os.path.dirname(os.path.abspath(out)))
+print('defn cards', len(_d['items']))
