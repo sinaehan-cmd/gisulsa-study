@@ -122,7 +122,7 @@ def dueum_topics():
             continue
         if len(c) != len(ts):  # 12/09 밤: '클래스·개체 / 객체 속성·…'처럼 붙은 · 와 / 로 쓴 풀이도 나눠 봄
             ts2 = [x.strip() for x in re.split(r'\s*(?:·|→|/)\s*', terms) if x.strip()]
-            hit = sum(ch in t for ch, t in zip(c, ts2))
+            hit = sum(ch in t or t[:1].isascii() for ch, t in zip(c, ts2))  # 영문 풀이(Reduce-Scatter 등)는 음차라 맞은 걸로 봄
             if len(c) == len(ts2) and not any('=' in t for t in ts2) and hit * 3 >= len(c) * 2:
                 ts = ts2
         if not CODE_OK.match(c) or len(c) != len(ts):

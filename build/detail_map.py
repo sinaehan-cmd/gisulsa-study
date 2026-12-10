@@ -301,3 +301,11 @@ DETAIL['w141_digitaltwin'] = [(_D09, [])] + DETAIL.get('w141_digitaltwin', [])
 DETAIL['w141_cmp_dtmeta'] = [(_D09, [])] + DETAIL.get('w141_cmp_dtmeta', [])
 for _cid in ['kb_agentic','kb_mas','kb_physical','kb_cmp_single_multi_agent','kb_mllm','kb_ontology','kb_cmp_onto_rdb','kb_purdue','w141_digitaltwin','w141_cmp_dtmeta']:
     DETAIL[_cid] = [(_D09H, [])] + DETAIL.get(_cid, [])
+# 12/10 저녁 저장 — DS ④ AI 인프라·엣지 (그림 HTML 맨 앞)
+_D10 = '2026-12-10_디지털서비스_All-reduce·AI데이터센터·AI슈퍼컴퓨팅.md'
+_D10H = '2026-12-10_디지털서비스_All-reduce·AI데이터센터·AI슈퍼컴퓨팅.html'
+_TB1210 = '교재_20261210 (디지털서비스)'
+for _cid in ['kb_aidc','kb_allreduce']:
+    DETAIL[_cid] = [(_D10H, []), (_D10, []), (_TB1210, [])] + DETAIL.get(_cid, [])
+for _cid in ['kb_aisupercomp','kb_cmp_hpc_cloud_aisc','kb_qml','kb_edge','kb_mec']:
+    DETAIL[_cid] = [(_D10H, []), (_D10, []), (_TB1210, [])]
