@@ -311,3 +311,12 @@ for _cid in ['kb_aisupercomp','kb_cmp_hpc_cloud_aisc','kb_qml','kb_edge','kb_mec
     DETAIL[_cid] = [(_D10H, []), (_D10, []), (_TB1210, [])]
 # 12/11 낮 — 클라우드 네이티브 성숙도 모델 (교재 HTML의 'NIA 네이티브·성숙도' 구역)
 DETAIL['kb_cn_maturity'] = [('2026-12-07_디지털서비스_클라우드·멀티클라우드·쿠버네티스.html', [])]
+# 12/11 저녁 저장 — DS ⑤ API·웹 서비스 + 12/10 MD 새 판
+_D11 = '2026-12-11_디지털서비스_클라우드네이티브·SOAP·REST API.md'
+_TB1211 = '교재_20261211 (디지털서비스)'
+DETAIL['kb_cn_maturity'] = DETAIL.get('kb_cn_maturity', []) + [(_D11, [])]
+for _cid in ['w141_soap','w141_rest','w141_cmp_api']:
+    DETAIL[_cid] = [(_D11, []), (_TB1211, [])] + DETAIL.get(_cid, [])
+for _cid in ['kb_oas','kb_apigw','kb_jwt','kb_apim','kb_cmp_apim_gw','kb_openapi','kb_tam']:
+    DETAIL[_cid] = [(_D11, []), (_TB1211, [])]
+DETAIL['kb_cmp_edge_cloud'] = [(_D10H, []), (_D10, [])]

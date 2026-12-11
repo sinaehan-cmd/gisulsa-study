@@ -510,4 +510,13 @@ TOPICS = TOPICS + TOPICS_AB_NEW
 for _t in TOPICS:
     if _t['id'] in _REL_AB:
         _t['related'] = list(dict.fromkeys(list(_t.get('related') or []) + _REL_AB[_t['id']]))
-RECENT = [t['id'] for t in TOPICS_AA_NEW + TOPICS_AA_UPD + TOPICS_AA_FIX + TOPICS_AB_NEW]
+# 12/11 저녁 저장 — 오늘 공부(DS ⑤ API·웹 서비스) + 12/10 MD 새 판(MEC·엣지 vs 클라우드) · 매일 보강(대상 없음)
+from kb_v18_ac import TOPICS_AC_NEW, TOPICS_AC_UPD, TOPICS_AC_FIX, UPD_IDS as _UPD_AC, RELATED_ADD as _REL_AC
+_OLD_REL_AC = {t['id']: list(t.get('related') or []) for t in TOPICS if t['id'] in _UPD_AC}
+for _t in TOPICS_AC_UPD + TOPICS_AC_FIX:
+    _t['related'] = list(dict.fromkeys(_OLD_REL_AC.get(_t['id'], []) + list(_t.get('related') or [])))
+TOPICS = [t for t in TOPICS if t['id'] not in _UPD_AC] + TOPICS_AC_UPD + TOPICS_AC_FIX + TOPICS_AC_NEW
+for _t in TOPICS:
+    if _t['id'] in _REL_AC:
+        _t['related'] = list(dict.fromkeys(list(_t.get('related') or []) + _REL_AC[_t['id']]))
+RECENT = [t['id'] for t in TOPICS_AB_NEW + TOPICS_AC_NEW + TOPICS_AC_UPD + TOPICS_AC_FIX]
