@@ -102,3 +102,4 @@ SW,ISO/IEC 25010 2011판 8특성,기성호사 신보유이,기능적합성 · �
 디지털서비스,퍼듀 모델 적용 고려사항,분통격·실가안,분리·통제·격리 / 실시간성·가용성·안전성,"12/9 학생 확정. GPT 창작, 학원 공식 아님."
 SW,CMMI 성숙도 5단계,초관정정최,초기 · 관리 · 정의 · 정량적 관리 · 최적화,12/9 학생 확정 (Initial · Managed · Defined · Quantitatively Managed · Optimizing)
 디지털서비스,All-reduce 주요 기술 6개,데리올·링트알,데이터 병렬화 · Reduce-Scatter · All-Gather / Ring · Tree · RDMA,"12/10 학생 저장 요청으로 확정. GPT 창작 암기용, 학원 공식 두음 아님. 알=RDMA(알디엠에이)."
+디지털서비스,클라우드 네이티브 성숙도 6단계,기시활·도최혁,기존 애플리케이션(Initial) · 클라우드 시작(Entry) · 클라우드 활용(Operate) / 클라우드 네이티브 도입(Scale) · 최적화(Optimize) · 혁신(Innovate),12/11 학생 요청으로 확정. NIA 구축·운영 가이드(2026.1) p.18. GPT 창작 암기용.

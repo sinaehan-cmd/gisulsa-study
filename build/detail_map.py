@@ -309,3 +309,5 @@ for _cid in ['kb_aidc','kb_allreduce']:
     DETAIL[_cid] = [(_D10H, []), (_D10, []), (_TB1210, [])] + DETAIL.get(_cid, [])
 for _cid in ['kb_aisupercomp','kb_cmp_hpc_cloud_aisc','kb_qml','kb_edge','kb_mec']:
     DETAIL[_cid] = [(_D10H, []), (_D10, []), (_TB1210, [])]
+# 12/11 낮 — 클라우드 네이티브 성숙도 모델 (교재 HTML의 'NIA 네이티브·성숙도' 구역)
+DETAIL['kb_cn_maturity'] = [('2026-12-07_디지털서비스_클라우드·멀티클라우드·쿠버네티스.html', [])]

@@ -504,4 +504,10 @@ for _t in TOPICS:
     if _t['id'] in _REL_AA:
         _t['related'] = list(dict.fromkeys(list(_t.get('related') or []) + _REL_AA[_t['id']]))
 # 🆕 최근 받은 것 필터: 그날 저녁 저장에서 추가·보강한 카드 id (매일 저녁 저장이 새로 덮어쓴다)
-RECENT = [t['id'] for t in TOPICS_AA_NEW + TOPICS_AA_UPD + TOPICS_AA_FIX]
+# 12/11 낮 추가 — 클라우드 네이티브 성숙도 모델(시내 요청)
+from kb_v18_ab import TOPICS_AB_NEW, RELATED_ADD as _REL_AB
+TOPICS = TOPICS + TOPICS_AB_NEW
+for _t in TOPICS:
+    if _t['id'] in _REL_AB:
+        _t['related'] = list(dict.fromkeys(list(_t.get('related') or []) + _REL_AB[_t['id']]))
+RECENT = [t['id'] for t in TOPICS_AA_NEW + TOPICS_AA_UPD + TOPICS_AA_FIX + TOPICS_AB_NEW]
