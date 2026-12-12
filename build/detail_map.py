@@ -320,3 +320,5 @@ for _cid in ['w141_soap','w141_rest','w141_cmp_api']:
 for _cid in ['kb_oas','kb_apigw','kb_jwt','kb_apim','kb_cmp_apim_gw','kb_openapi','kb_tam']:
     DETAIL[_cid] = [(_D11, []), (_TB1211, [])]
 DETAIL['kb_cmp_edge_cloud'] = [(_D10H, []), (_D10, [])]
+# 12/12 — 디지털 역기능 (12/11 MD 새 판)
+DETAIL['kb_digital_dysfunction'] = [(_D11, [])]

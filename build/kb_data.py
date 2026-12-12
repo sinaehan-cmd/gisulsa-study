@@ -519,4 +519,7 @@ TOPICS = [t for t in TOPICS if t['id'] not in _UPD_AC] + TOPICS_AC_UPD + TOPICS_
 for _t in TOPICS:
     if _t['id'] in _REL_AC:
         _t['related'] = list(dict.fromkeys(list(_t.get('related') or []) + _REL_AC[_t['id']]))
-RECENT = [t['id'] for t in TOPICS_AB_NEW + TOPICS_AC_NEW + TOPICS_AC_UPD + TOPICS_AC_FIX]
+# 12/12 저녁 저장 — 관리자 점검: 12/11 MD 새 판의 디지털 역기능 · 매일 보강(대상 없음)
+from kb_v18_ad import TOPICS_AD_NEW
+TOPICS = TOPICS + TOPICS_AD_NEW
+RECENT = [t['id'] for t in TOPICS_AD_NEW]
