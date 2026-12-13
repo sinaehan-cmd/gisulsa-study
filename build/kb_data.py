@@ -522,4 +522,10 @@ for _t in TOPICS:
 # 12/12 저녁 저장 — 관리자 점검: 12/11 MD 새 판의 디지털 역기능 · 매일 보강(대상 없음)
 from kb_v18_ad import TOPICS_AD_NEW
 TOPICS = TOPICS + TOPICS_AD_NEW
-RECENT = [t['id'] for t in TOPICS_AD_NEW]
+# 12/13 저녁 저장 — 12/12 22시 이후 MD(가트너 2027 복습)로 가트너 카드 보강 · 매일 보강(대상 없음)
+from kb_v18_ae import TOPICS_AE_NEW, TOPICS_AE_UPD, TOPICS_AE_FIX, UPD_IDS as _UPD_AE
+_OLD_REL_AE = {t['id']: list(t.get('related') or []) for t in TOPICS if t['id'] in _UPD_AE}
+for _t in TOPICS_AE_UPD:
+    _t['related'] = list(dict.fromkeys(_OLD_REL_AE.get(_t['id'], []) + list(_t.get('related') or [])))
+TOPICS = [t for t in TOPICS if t['id'] not in _UPD_AE] + TOPICS_AE_UPD + TOPICS_AE_FIX + TOPICS_AE_NEW
+RECENT = [t['id'] for t in TOPICS_AE_NEW + TOPICS_AE_UPD + TOPICS_AE_FIX]
