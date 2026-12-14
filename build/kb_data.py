@@ -529,3 +529,13 @@ for _t in TOPICS_AE_UPD:
     _t['related'] = list(dict.fromkeys(_OLD_REL_AE.get(_t['id'], []) + list(_t.get('related') or [])))
 TOPICS = [t for t in TOPICS if t['id'] not in _UPD_AE] + TOPICS_AE_UPD + TOPICS_AE_FIX + TOPICS_AE_NEW
 RECENT = [t['id'] for t in TOPICS_AE_NEW + TOPICS_AE_UPD + TOPICS_AE_FIX]
+# 12/14 저녁 저장 — 오늘 공부(AI 학습데이터 품질관리·앙상블·PR vs ROC) + 12/13 22시 이후 MD(월드모델·SLAM·지오패트리에이션, FinOps FOCUS) · 매일 보강(대상 없음)
+from kb_v18_af import TOPICS_AF_NEW, TOPICS_AF_UPD, TOPICS_AF_FIX, UPD_IDS as _UPD_AF, RELATED_ADD as _REL_AF
+_OLD_REL_AF = {t['id']: list(t.get('related') or []) for t in TOPICS if t['id'] in _UPD_AF}
+for _t in TOPICS_AF_UPD:
+    _t['related'] = list(dict.fromkeys(_OLD_REL_AF.get(_t['id'], []) + list(_t.get('related') or [])))
+TOPICS = [t for t in TOPICS if t['id'] not in _UPD_AF] + TOPICS_AF_UPD + TOPICS_AF_FIX + TOPICS_AF_NEW
+for _t in TOPICS:
+    if _t['id'] in _REL_AF:
+        _t['related'] = list(dict.fromkeys(list(_t.get('related') or []) + _REL_AF[_t['id']]))
+RECENT = [t['id'] for t in TOPICS_AF_NEW + TOPICS_AF_UPD + TOPICS_AF_FIX]

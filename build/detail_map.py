@@ -324,3 +324,13 @@ DETAIL['kb_cmp_edge_cloud'] = [(_D10H, []), (_D10, [])]
 DETAIL['kb_digital_dysfunction'] = [(_D11, [])]
 # 12/13 — 가트너 2027 복습 MD(12/12)
 DETAIL['kb_gartner27'] = [('2026-12-12_디지털서비스_가트너2027·월드모델·에이전트신원.md', [])] + DETAIL.get('kb_gartner27', [])
+# 12/14 — AI 학습데이터 품질관리·앙상블·PR-ROC (HTML 먼저) · 12/13 월드모델·SLAM·지오패트리에이션 MD
+_D14 = '2026-12-14_AI_학습데이터품질관리·앙상블·PR-ROC곡선.md'
+_D14H = '2026-12-14_AI_학습데이터품질관리·앙상블·PR-ROC곡선.html'
+_TB1214 = '교재_20261214 (AI·통계)'
+for _k in ['kb_aidq','kb_cmp_aidq_dq','kb_ensemble','kb_bagging','kb_randomforest','kb_boosting','kb_stacking','kb_cmp_ensemble3','kb_cmp_pr_roc']:
+    DETAIL[_k] = [(_D14H, []), (_D14, []), (_TB1214, [])]
+_D13 = '2026-12-13_디지털서비스_월드모델·SLAM·지오패트리에이션.md'
+for _k in ['kb_worldmodel','kb_slam','kb_geopatriation']:
+    DETAIL[_k] = [(_D13, [])]
+DETAIL['kb_finops'] = DETAIL.get('kb_finops', []) + [(_D13, [])]
