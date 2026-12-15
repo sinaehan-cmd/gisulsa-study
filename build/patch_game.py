@@ -57,7 +57,12 @@ def export(cards, ver):
         if c.get('imp'): it['imp'] = c['imp']
         items.append(it)
     dueum, skipped = dueum_topics()
-    return {'ver': ver, 'cards': items, 'dueum': dueum, 'dueumSkipped': skipped}
+    try:
+        from jk_parse import load as _jk_load   # 12/15 🎯 족집게 팡
+        jk = _jk_load()
+    except Exception as e:
+        print('jk parse failed', e); jk = []
+    return {'ver': ver, 'cards': items, 'dueum': dueum, 'dueumSkipped': skipped, 'jk': jk}
 
 
 def write(cards, ver, app_dir):
