@@ -59,7 +59,7 @@ def export(cards, ver):
     dueum, skipped = dueum_topics()
     try:
         from jk_parse import load as _jk_load   # 12/15 🎯 족집게 팡
-        jk = _jk_load()
+        jk = _jk_load(items)
     except Exception as e:
         print('jk parse failed', e); jk = []
     return {'ver': ver, 'cards': items, 'dueum': dueum, 'dueumSkipped': skipped, 'jk': jk}
