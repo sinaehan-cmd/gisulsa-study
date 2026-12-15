@@ -539,3 +539,13 @@ for _t in TOPICS:
     if _t['id'] in _REL_AF:
         _t['related'] = list(dict.fromkeys(list(_t.get('related') or []) + _REL_AF[_t['id']]))
 RECENT = [t['id'] for t in TOPICS_AF_NEW + TOPICS_AF_UPD + TOPICS_AF_FIX]
+# 12/15 저녁 저장 — 오늘 공부(AI 기본법·고영향 AI·XAI, 윤리·거버넌스 보강) + 12/14 MD 새 판(과적합·과소적합·L1/L2 정규화·편향 vs 분산, 앙상블 기초 용어) · 매일 보강(대상 없음)
+import copy as _copy_ag
+from kb_v18_ag import TOPICS_AG_NEW, PATCH_AG
+TOPICS_AG_UPD = []
+for _t in TOPICS:
+    if _t['id'] in PATCH_AG:
+        _c = _copy_ag.deepcopy(_t); PATCH_AG[_t['id']](_c); TOPICS_AG_UPD.append(_c)
+_UPD_AG = {t['id'] for t in TOPICS_AG_UPD}
+TOPICS = [t for t in TOPICS if t['id'] not in _UPD_AG] + TOPICS_AG_UPD + TOPICS_AG_NEW
+RECENT = [t['id'] for t in TOPICS_AG_NEW + TOPICS_AG_UPD]

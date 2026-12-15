@@ -334,3 +334,13 @@ _D13 = '2026-12-13_디지털서비스_월드모델·SLAM·지오패트리에이�
 for _k in ['kb_worldmodel','kb_slam','kb_geopatriation']:
     DETAIL[_k] = [(_D13, [])]
 DETAIL['kb_finops'] = DETAIL.get('kb_finops', []) + [(_D13, [])]
+# 12/15 — AI 기본법·윤리·거버넌스·XAI (HTML 먼저) · 12/14 MD 새 판(과적합·과소적합·L1/L2·기초 용어 4개)
+_D15 = '2026-12-15_AI_기본법·윤리·거버넌스.md'
+_D15H = '2026-12-15_AI_기본법·윤리·거버넌스.html'
+_TB1215 = '교재_20261215 (AI·통계)'
+for _k in ['kb_aiact','kb_highimpact_ai','kb_cmp_kr_eu_aiact','kb_xai']:
+    DETAIL[_k] = [(_D15H, []), (_D15, []), (_TB1215, [])]
+for _k in ['kb_aigov','kb_aieth2026','kb_aieth2020']:
+    DETAIL[_k] = [(_D15H, []), (_D15, []), (_TB1215, [])] + DETAIL.get(_k, [])
+for _k in ['kb_overfitting','kb_underfitting','kb_cmp_overfit_underfit','kb_regularization','kb_cmp_l1_l2','kb_cmp_bias_variance']:
+    DETAIL[_k] = [(_D14H, []), (_D14, []), (_TB1214, [])]
