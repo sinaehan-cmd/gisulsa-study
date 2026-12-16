@@ -549,3 +549,13 @@ for _t in TOPICS:
 _UPD_AG = {t['id'] for t in TOPICS_AG_UPD}
 TOPICS = [t for t in TOPICS if t['id'] not in _UPD_AG] + TOPICS_AG_UPD + TOPICS_AG_NEW
 RECENT = [t['id'] for t in TOPICS_AG_NEW + TOPICS_AG_UPD]
+# 12/16 저녁 저장 — 오늘 공부(RAG 복습 · 벡터 DB · ANN · HNSW · IVF · Transformer · Self-Attention · MoE · Physical AI vs 생성형 AI) + AI 기본법 두음 탭 반영 · 매일 보강(대상 없음)
+import copy as _copy_ah
+from kb_v18_ah import TOPICS_AH_NEW, PATCH_AH
+TOPICS_AH_UPD = []
+for _t in TOPICS:
+    if _t['id'] in PATCH_AH:
+        _c = _copy_ah.deepcopy(_t); PATCH_AH[_t['id']](_c); TOPICS_AH_UPD.append(_c)
+_UPD_AH = {t['id'] for t in TOPICS_AH_UPD}
+TOPICS = [t for t in TOPICS if t['id'] not in _UPD_AH] + TOPICS_AH_UPD + TOPICS_AH_NEW
+RECENT = [t['id'] for t in TOPICS_AH_NEW + TOPICS_AH_UPD]

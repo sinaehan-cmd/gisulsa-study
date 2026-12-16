@@ -344,3 +344,11 @@ for _k in ['kb_aigov','kb_aieth2026','kb_aieth2020']:
     DETAIL[_k] = [(_D15H, []), (_D15, []), (_TB1215, [])] + DETAIL.get(_k, [])
 for _k in ['kb_overfitting','kb_underfitting','kb_cmp_overfit_underfit','kb_regularization','kb_cmp_l1_l2','kb_cmp_bias_variance']:
     DETAIL[_k] = [(_D14H, []), (_D14, []), (_TB1214, [])]
+# 12/16 — RAG·벡터 DB·ANN·HNSW·IVF·Transformer·Self-Attention·MoE·Physical AI vs 생성형 (HTML 먼저)
+_D16 = '2026-12-16_AI_RAG·벡터DB·ANN.md'
+_D16H = '2026-12-16_AI_RAG·벡터DB·ANN.html'
+_TB1216 = '교재_20261216 (AI·통계)'
+for _k in ['kb_vectordb','kb_ann','kb_cmp_knn_ann','kb_hnsw','kb_ivf','kb_cmp_hnsw_ivf','kb_transformer','kb_selfattn','kb_moe','kb_cmp_dense_moe','kb_cmp_physical_genai']:
+    DETAIL[_k] = [(_D16H, []), (_D16, []), (_TB1216, [])]
+for _k in ['kb_rag','kb_ragadv','kb_advrag','kb_physical']:
+    DETAIL[_k] = [(_D16H, []), (_D16, []), (_TB1216, [])] + DETAIL.get(_k, [])
