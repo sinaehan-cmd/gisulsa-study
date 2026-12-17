@@ -359,3 +359,7 @@ DETAIL['kb_aipriv_risk'] = [(_D17, []), (_TB1217, [])]
 DETAIL['kb_aitrism'] = [(_D17, []), (_D16, [])]
 for _k in ['kb_nist_airmf','kb_iso42001','kb_cmp_42001_23894_rmf']:
     DETAIL[_k] = [(_D16, []), (_D17, [])]
+# 12/17 추가 저장 — OWASP 2026 · 인젝션 · MCP · PET 보강 (12/17 MD 2~4·6절)
+DETAIL['kb_owasp_llm26'] = [(_D17, []), (_TB1217, [])]
+for _k in ['kb_promptinj', 'kb_mcpsec', 'kb_pet', 'kb_owasp_llm']:
+    DETAIL[_k] = [(_D17, []), (_TB1217, [])] + list(DETAIL.get(_k, []))

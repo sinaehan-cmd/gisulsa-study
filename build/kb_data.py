@@ -564,3 +564,13 @@ from kb_v18_ai import TOPICS_AI_NEW, TOPICS_AI_UPD
 _UPD_AI = {t['id'] for t in TOPICS_AI_UPD}
 TOPICS = [t for t in TOPICS if t['id'] not in _UPD_AI] + TOPICS_AI_UPD + TOPICS_AI_NEW
 RECENT = [t['id'] for t in TOPICS_AI_NEW + TOPICS_AI_UPD]
+# 12/17 추가 저장(12/18 새벽) — 시내 확인으로 12/17 공부 OWASP LLM Top 10(2026) · 프롬프트 인젝션 · MCP 보안 · PET (저녁 저장이 '일지 기록 없음'으로 뺀 것)
+import copy as _copy_aj
+from kb_v18_aj import TOPICS_AJ_NEW, PATCH_AJ
+TOPICS_AJ_UPD = []
+for _t in TOPICS:
+    if _t['id'] in PATCH_AJ:
+        _c = _copy_aj.deepcopy(_t); PATCH_AJ[_t['id']](_c); TOPICS_AJ_UPD.append(_c)
+_UPD_AJ = {t['id'] for t in TOPICS_AJ_UPD}
+TOPICS = [t for t in TOPICS if t['id'] not in _UPD_AJ] + TOPICS_AJ_UPD + TOPICS_AJ_NEW
+RECENT = [t['id'] for t in TOPICS_AI_NEW + TOPICS_AI_UPD + TOPICS_AJ_NEW + TOPICS_AJ_UPD]
