@@ -352,3 +352,10 @@ for _k in ['kb_vectordb','kb_ann','kb_cmp_knn_ann','kb_hnsw','kb_ivf','kb_cmp_hn
     DETAIL[_k] = [(_D16H, []), (_D16, []), (_TB1216, [])]
 for _k in ['kb_rag','kb_ragadv','kb_advrag','kb_physical']:
     DETAIL[_k] = [(_D16H, []), (_D16, []), (_TB1216, [])] + DETAIL.get(_k, [])
+# 12/17 — AI 프라이버시 리스크·TRiSM(12/17 MD) · 거버넌스 보완(12/16 MD 22시 판 'AI 거버넌스·위험관리·플랫폼' 절)
+_D17 = '2026-12-17_AI_LLM보안·프라이버시·PET.md'
+_TB1217 = '교재_20261217 (AI·통계)'
+DETAIL['kb_aipriv_risk'] = [(_D17, []), (_TB1217, [])]
+DETAIL['kb_aitrism'] = [(_D17, []), (_D16, [])]
+for _k in ['kb_nist_airmf','kb_iso42001','kb_cmp_42001_23894_rmf']:
+    DETAIL[_k] = [(_D16, []), (_D17, [])]

@@ -559,3 +559,8 @@ for _t in TOPICS:
 _UPD_AH = {t['id'] for t in TOPICS_AH_UPD}
 TOPICS = [t for t in TOPICS if t['id'] not in _UPD_AH] + TOPICS_AH_UPD + TOPICS_AH_NEW
 RECENT = [t['id'] for t in TOPICS_AH_NEW + TOPICS_AH_UPD]
+# 12/17 저녁 저장 — 오늘 공부(AI 프라이버시 리스크 관리 모델 · AI TRiSM) + 12/16 밤 거버넌스 보완(NIST AI RMF · ISO 42001 · 42001 vs 23894 vs RMF) · 매일 보강(대상 없음)
+from kb_v18_ai import TOPICS_AI_NEW, TOPICS_AI_UPD
+_UPD_AI = {t['id'] for t in TOPICS_AI_UPD}
+TOPICS = [t for t in TOPICS if t['id'] not in _UPD_AI] + TOPICS_AI_UPD + TOPICS_AI_NEW
+RECENT = [t['id'] for t in TOPICS_AI_NEW + TOPICS_AI_UPD]
