@@ -1,5 +1,6 @@
 # 12/15: 🎯 족집게 팡 — 시트 '키워드' 탭(저녁 저장이 build/src/키워드.csv로 저장) → game_cards.json 'jk'
-#  열: 토픽 | 덩어리 | 개수 | 키워드(쉼표) | 두음(선택) | 날짜·출처 | 과목(선택)   (한 줄 = 답안 표 한 개)
+#  열: 토픽 | 덩어리 | 개수 | 키워드(쉼표) | 두음(선택) | 날짜·출처 | 배움(날짜·누가) | 과목(선택)   (한 줄 = 답안 표 한 개)
+#  12/17~: '배움' 칸이 빈 줄 = 아직 안 배운 줄 → 족집게 팡에 넣지 않음 (칸은 머리줄 이름으로 찾음)
 #  과목(s): G칸 → 같은 이름 카드의 과목 → 낱말 규칙 → 출처(모의 .. DS) 순으로 정함 (12/15 과목 필터)
 #  키워드 2개 이상 = 진짜+가짜 섞인 보기에서 다 고르기 / 1개 = 4지선다
 import os, re, csv, hashlib
@@ -39,9 +40,18 @@ def load(cards=None):
         return []
     out = []
     rows = list(csv.reader(open(SRC, encoding='utf-8-sig', newline='')))
+    head = [h.strip() for h in (rows[0] if rows else [])]
+    # 12/17 시내 '안 배운 것도 들어간다': 머리줄에 '배움' 칸이 있으면 그 칸이 빈 줄은 빼고, '과목' 칸은 이름으로 찾는다
+    learn_i = next((i for i, h in enumerate(head) if h.startswith('배움')), None)
+    subj_i = next((i for i, h in enumerate(head) if h.startswith('과목')), None)
+    if subj_i is None and learn_i is None and len(head) >= 7:
+        subj_i = 6
     for r in rows[1:]:
-        r = [x.strip() for x in r] + [''] * 7
-        topic, chunk, _n, kws, code, src, subj = r[:7]
+        r = [x.strip() for x in r] + [''] * 9
+        topic, chunk, _n, kws, code, src = r[:6]
+        subj = r[subj_i] if subj_i is not None else ''
+        if learn_i is not None and not r[learn_i]:
+            continue
         items = [k.strip() for k in re.split(r'\s*,\s*', kws) if k.strip()]
         if not (topic and chunk and items) or len(items) > 9:
             continue
