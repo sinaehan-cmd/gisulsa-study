@@ -363,3 +363,9 @@ for _k in ['kb_nist_airmf','kb_iso42001','kb_cmp_42001_23894_rmf']:
 DETAIL['kb_owasp_llm26'] = [(_D17, []), (_TB1217, [])]
 for _k in ['kb_promptinj', 'kb_mcpsec', 'kb_pet', 'kb_owasp_llm']:
     DETAIL[_k] = [(_D17, []), (_TB1217, [])] + list(DETAIL.get(_k, []))
+# 12/18 — AI 감리 · 통계 (12/18 MD 1~17절)
+_D18 = '2026-12-18_AI_AI감리·통계.md'
+_TB1218 = '교재_20261218 (AI·통계)'
+for _k in ['kb_ai_audit','kb_cmp_desc_infer','kb_sampling','kb_estimation','kb_clt','kb_hyptest','kb_ttest','kb_cmp_ttest_ind_paired','kb_regression','kb_cmp_mlr_logistic','kb_multicol','kb_homosced','kb_cmp_multicol_hetero','kb_corr','kb_chisq','kb_anova','kb_cmp_ttest_anova','kb_cmp_anova_1way_2way','kb_bayes']:
+    DETAIL[_k] = [(_D18, []), (_TB1218, [])]
+DETAIL['sw_audit'] = [(_D18, [])] + list(DETAIL.get('sw_audit', []))

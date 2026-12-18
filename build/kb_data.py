@@ -573,4 +573,13 @@ for _t in TOPICS:
         _c = _copy_aj.deepcopy(_t); PATCH_AJ[_t['id']](_c); TOPICS_AJ_UPD.append(_c)
 _UPD_AJ = {t['id'] for t in TOPICS_AJ_UPD}
 TOPICS = [t for t in TOPICS if t['id'] not in _UPD_AJ] + TOPICS_AJ_UPD + TOPICS_AJ_NEW
-RECENT = [t['id'] for t in TOPICS_AI_NEW + TOPICS_AI_UPD + TOPICS_AJ_NEW + TOPICS_AJ_UPD]
+# 12/18 저녁 저장 — 오늘 공부(정보시스템 감리·AI 감리 · 기술/추론통계 · 표본·추정·CLT · 가설검정 · t-검정 · 회귀 · 다중공선성 · 등분산성 · 상관/인과 · 카이제곱 · ANOVA · 베이즈) + 두음 탭 123~136 · 매일 보강(대상 없음)
+import copy as _copy_ak
+from kb_v18_ak import TOPICS_AK_NEW, PATCH_AK
+TOPICS_AK_UPD = []
+for _t in TOPICS:
+    if _t['id'] in PATCH_AK:
+        _c = _copy_ak.deepcopy(_t); PATCH_AK[_t['id']](_c); TOPICS_AK_UPD.append(_c)
+_UPD_AK = {t['id'] for t in TOPICS_AK_UPD}
+TOPICS = [t for t in TOPICS if t['id'] not in _UPD_AK] + TOPICS_AK_UPD + TOPICS_AK_NEW
+RECENT = [t['id'] for t in TOPICS_AK_NEW + TOPICS_AK_UPD]
