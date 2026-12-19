@@ -583,3 +583,5 @@ for _t in TOPICS:
 _UPD_AK = {t['id'] for t in TOPICS_AK_UPD}
 TOPICS = [t for t in TOPICS if t['id'] not in _UPD_AK] + TOPICS_AK_UPD + TOPICS_AK_NEW
 RECENT = [t['id'] for t in TOPICS_AK_NEW + TOPICS_AK_UPD]
+# 12/19 저녁 저장 — 오늘(토) 일지 공부 기록 없음 · 12/19 AI 기술 전체 관계도 MD·HTML은 보충 지도(공부 기록 아님)라 links.json만 · 매일 보강(대상 없음)
+RECENT = []
