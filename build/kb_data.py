@@ -585,3 +585,5 @@ TOPICS = [t for t in TOPICS if t['id'] not in _UPD_AK] + TOPICS_AK_UPD + TOPICS_
 RECENT = [t['id'] for t in TOPICS_AK_NEW + TOPICS_AK_UPD]
 # 12/19 저녁 저장 — 오늘(토) 일지 공부 기록 없음 · 12/19 AI 기술 전체 관계도 MD·HTML은 보충 지도(공부 기록 아님)라 links.json만 · 매일 보강(대상 없음)
 RECENT = []
+# 12/20 저녁 저장 — 오늘(일) 일지 공부 기록 없음 · 02_정리MD 새 파일은 학원 AI 모의고사 문제·내 답안(답안 기록이라 카드 출처 X) · 매일 보강(대상 없음)
+RECENT = []
