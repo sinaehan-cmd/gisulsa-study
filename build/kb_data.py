@@ -597,3 +597,13 @@ for _t in TOPICS:
 _UPD_AL = {t['id'] for t in TOPICS_AL_UPD}
 TOPICS = [t for t in TOPICS if t['id'] not in _UPD_AL] + TOPICS_AL_UPD + TOPICS_AL_NEW
 RECENT = [t['id'] for t in TOPICS_AL_NEW + TOPICS_AL_UPD]
+# 12/21 다시 저장(22시 감리 뒤) — 2026-12-21 정보보안 MD: 제로트러스트·N2SF·접근통제 보강 + 비교 3장 · 시내 암기송 두음 4개(판제집·식기네시응데·준등위보평·인마경)
+import copy as _copy_am
+from kb_v18_am import TOPICS_AM_NEW, PATCH_AM
+TOPICS_AM_UPD = []
+for _t in TOPICS:
+    if _t['id'] in PATCH_AM:
+        _c = _copy_am.deepcopy(_t); PATCH_AM[_t['id']](_c); TOPICS_AM_UPD.append(_c)
+_UPD_AM = {t['id'] for t in TOPICS_AM_UPD}
+TOPICS = [t for t in TOPICS if t['id'] not in _UPD_AM] + TOPICS_AM_UPD + TOPICS_AM_NEW
+RECENT = [t['id'] for t in TOPICS_AM_NEW + TOPICS_AM_UPD]

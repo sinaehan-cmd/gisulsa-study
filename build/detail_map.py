@@ -373,3 +373,13 @@ DETAIL['sw_audit'] = [(_D18, [])] + list(DETAIL.get('sw_audit', []))
 _D20 = '2026-12-20_AI_셀프어텐션.md'
 _sa = list(DETAIL.get('kb_selfattn', []))
 DETAIL['kb_selfattn'] = _sa[:1] + [(_D20, [])] + _sa[1:]  # 그림 HTML(12/16) 맨 앞 유지
+# 12/21 밤 — 정보보안 제로트러스트·N2SF·접근통제 MD (12/21 다시 저장)
+_D21 = '2026-12-21_정보보안_제로트러스트·N2SF·접근통제.md'
+_TB1221 = '교재_20261221 (보안)'
+for _k in ['kb_zerotrust','kb_n2sf','sec_access']:
+    DETAIL[_k] = [(_D21, []), (_TB1221, [])] + list(DETAIL.get(_k, []))
+for _k in ['kb_cmp_perim_zt','kb_cmp_netsep_n2sf','kb_cmp_rbac_abac']:
+    DETAIL[_k] = [(_D21, []), (_TB1221, [])]
+# MD 4절 '자기 전 읽기용'(아직 안 본 범위) — 기존 카드에 읽기 링크만
+for _k in ['w141_iso27017','sec_cmp_idsips','kb_cn_security']:
+    DETAIL[_k] = list(DETAIL.get(_k, [])) + [(_D21, [])]
