@@ -587,3 +587,13 @@ RECENT = [t['id'] for t in TOPICS_AK_NEW + TOPICS_AK_UPD]
 RECENT = []
 # 12/20 저녁 저장 — 오늘(일) 일지 공부 기록 없음 · 02_정리MD 새 파일은 학원 AI 모의고사 문제·내 답안(답안 기록이라 카드 출처 X) · 매일 보강(대상 없음)
 RECENT = []
+# 12/21 저녁 저장 — 오늘(월) 일지 공부 기록 없음(아침 지시·교재 준비만) · 12/20 밤 MD 셀프 어텐션 → Self-Attention 카드 보강 · 매일 보강(대상 없음)
+import copy as _copy_al
+from kb_v18_al import TOPICS_AL_NEW, PATCH_AL
+TOPICS_AL_UPD = []
+for _t in TOPICS:
+    if _t['id'] in PATCH_AL:
+        _c = _copy_al.deepcopy(_t); PATCH_AL[_t['id']](_c); TOPICS_AL_UPD.append(_c)
+_UPD_AL = {t['id'] for t in TOPICS_AL_UPD}
+TOPICS = [t for t in TOPICS if t['id'] not in _UPD_AL] + TOPICS_AL_UPD + TOPICS_AL_NEW
+RECENT = [t['id'] for t in TOPICS_AL_NEW + TOPICS_AL_UPD]

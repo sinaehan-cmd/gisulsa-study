@@ -369,3 +369,7 @@ _TB1218 = '교재_20261218 (AI·통계)'
 for _k in ['kb_ai_audit','kb_cmp_desc_infer','kb_sampling','kb_estimation','kb_clt','kb_hyptest','kb_ttest','kb_cmp_ttest_ind_paired','kb_regression','kb_cmp_mlr_logistic','kb_multicol','kb_homosced','kb_cmp_multicol_hetero','kb_corr','kb_chisq','kb_anova','kb_cmp_ttest_anova','kb_cmp_anova_1way_2way','kb_bayes']:
     DETAIL[_k] = [(_D18, []), (_TB1218, [])]
 DETAIL['sw_audit'] = [(_D18, [])] + list(DETAIL.get('sw_audit', []))
+# 12/20 밤 — 셀프 어텐션 MD (12/21 저녁 저장)
+_D20 = '2026-12-20_AI_셀프어텐션.md'
+_sa = list(DETAIL.get('kb_selfattn', []))
+DETAIL['kb_selfattn'] = _sa[:1] + [(_D20, [])] + _sa[1:]  # 그림 HTML(12/16) 맨 앞 유지
