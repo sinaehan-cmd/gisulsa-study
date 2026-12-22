@@ -383,3 +383,9 @@ for _k in ['kb_cmp_perim_zt','kb_cmp_netsep_n2sf','kb_cmp_rbac_abac']:
 # MD 4절 '자기 전 읽기용'(아직 안 본 범위) — 기존 카드에 읽기 링크만
 for _k in ['w141_iso27017','sec_cmp_idsips','kb_cn_security']:
     DETAIL[_k] = list(DETAIL.get(_k, [])) + [(_D21, [])]
+# 12/22 — AI 보안 안내서·OWASP Agentic·AI 자율방어 MD
+_D22 = '2026-12-22_정보보안_AI보안안내서·OWASP Agentic·AI자율방어.md'
+_TB1222 = '교재_20261222 (보안·AI)'
+for _k in ['kb_owasp_asi26','kb_cmp_llm_agentic','kb_kisa_aisec','kb_cmp_secfor_secby','kb_agent_control','kb_cmp_hitl_hotl','kb_ai_autodef','kb_ai_pentest','kb_cmp_pentest']:
+    DETAIL[_k] = [(_D22, []), (_TB1222, [])]
+DETAIL['kb_zerotrust'] = [(_D22, [])] + list(DETAIL.get('kb_zerotrust', []))

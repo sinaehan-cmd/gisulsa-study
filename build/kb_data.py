@@ -607,3 +607,13 @@ for _t in TOPICS:
 _UPD_AM = {t['id'] for t in TOPICS_AM_UPD}
 TOPICS = [t for t in TOPICS if t['id'] not in _UPD_AM] + TOPICS_AM_UPD + TOPICS_AM_NEW
 RECENT = [t['id'] for t in TOPICS_AM_NEW + TOPICS_AM_UPD]
+# 12/22 저녁 저장 — 오늘 공부(KISA AI 보안 안내서 · OWASP Agentic Top 10 · 자율형 AI 통제·HITL/HOTL · AI 자율 공격과 방어·자율 침투테스트) + ZT 보강 · Transformer 두음 풀이 두음 탭에 맞춤 · 매일 보강(대상 없음)
+import copy as _copy_an
+from kb_v18_an import TOPICS_AN_NEW, PATCH_AN
+TOPICS_AN_UPD = []
+for _t in TOPICS:
+    if _t['id'] in PATCH_AN:
+        _c = _copy_an.deepcopy(_t); PATCH_AN[_t['id']](_c); TOPICS_AN_UPD.append(_c)
+_UPD_AN = {t['id'] for t in TOPICS_AN_UPD}
+TOPICS = [t for t in TOPICS if t['id'] not in _UPD_AN] + TOPICS_AN_UPD + TOPICS_AN_NEW
+RECENT = [t['id'] for t in TOPICS_AN_NEW + TOPICS_AN_UPD]

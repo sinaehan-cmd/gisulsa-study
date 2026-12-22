@@ -121,7 +121,7 @@ def dueum_topics():
         subj, topic, code, terms, memo = [x.strip() for x in r]
         if not code or not terms or subj in ('과목', '규칙') or '확인 필요' in memo:
             continue
-        c = re.sub(r'[\s·]', '', code)
+        c = re.sub(r'[\s·/]' if re.search('[가-힣]', code) else r'[\s·]', '', code)  # 12/22: '목도권공코 / 메통연신이'처럼 / 로 나눈 한글 두음도 넣음
         ts = [x.strip() for x in re.split(r'\s+(?:·|→)\s+', terms) if x.strip()]
         if c in have:
             continue
