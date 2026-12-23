@@ -389,3 +389,11 @@ _TB1222 = '교재_20261222 (보안·AI)'
 for _k in ['kb_owasp_asi26','kb_cmp_llm_agentic','kb_kisa_aisec','kb_cmp_secfor_secby','kb_agent_control','kb_cmp_hitl_hotl','kb_ai_autodef','kb_ai_pentest','kb_cmp_pentest']:
     DETAIL[_k] = [(_D22, []), (_TB1222, [])]
 DETAIL['kb_zerotrust'] = [(_D22, [])] + list(DETAIL.get('kb_zerotrust', []))
+# 12/23 — 비인간 신원관리·PET MD
+_D23 = '2026-12-23_정보보안_비인간신원관리·PET.md'
+_TB1223 = '교재_20261223 (보안·개인정보)'
+for _k in ['kb_nhi','kb_dp','kb_sdg','kb_fl','kb_confcomp']:
+    DETAIL[_k] = [(_D23, []), (_TB1223, [])]
+DETAIL['kb_cmp_enclave_cvm'] = [(_D23, [])]
+for _k in ['kb_pet','kb_he_type','kb_mpc','kb_zkp','kb_pseudo_tech','kb_he_dp_sdg','kb_pet_abbr']:
+    DETAIL[_k] = [(_D23, []), (_TB1223, [])] + list(DETAIL.get(_k, []))

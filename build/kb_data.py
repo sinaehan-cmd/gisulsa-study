@@ -617,3 +617,13 @@ for _t in TOPICS:
 _UPD_AN = {t['id'] for t in TOPICS_AN_UPD}
 TOPICS = [t for t in TOPICS if t['id'] not in _UPD_AN] + TOPICS_AN_UPD + TOPICS_AN_NEW
 RECENT = [t['id'] for t in TOPICS_AN_NEW + TOPICS_AN_UPD]
+# 12/23 저녁 저장 — 오늘 공부(비인간 신원관리 · PET 개별 기술) + N2SF 절차 풀이를 두음 탭(위협식별)에 맞춤 · 매일 보강(대상 없음)
+import copy as _copy_ao
+from kb_v18_ao import TOPICS_AO_NEW, PATCH_AO
+TOPICS_AO_UPD = []
+for _t in TOPICS:
+    if _t['id'] in PATCH_AO:
+        _c = _copy_ao.deepcopy(_t); PATCH_AO[_t['id']](_c); TOPICS_AO_UPD.append(_c)
+_UPD_AO = {t['id'] for t in TOPICS_AO_UPD}
+TOPICS = [t for t in TOPICS if t['id'] not in _UPD_AO] + TOPICS_AO_UPD + TOPICS_AO_NEW
+RECENT = [t['id'] for t in TOPICS_AO_NEW + TOPICS_AO_UPD]
