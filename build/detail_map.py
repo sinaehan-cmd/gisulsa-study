@@ -397,3 +397,12 @@ for _k in ['kb_nhi','kb_dp','kb_sdg','kb_fl','kb_confcomp']:
 DETAIL['kb_cmp_enclave_cvm'] = [(_D23, [])]
 for _k in ['kb_pet','kb_he_type','kb_mpc','kb_zkp','kb_pseudo_tech','kb_he_dp_sdg','kb_pet_abbr']:
     DETAIL[_k] = [(_D23, []), (_TB1223, [])] + list(DETAIL.get(_k, []))
+# 12/24 — PET 복습·랜섬웨어·APT·DDoS·포렌식·PIA·관제 MD
+_D24 = '2026-12-24_정보보안_PET·랜섬웨어APT_DDoS·디지털포렌식.md'
+_TB1224 = '교재_20261224 (정보보안)'
+for _k in ['kb_killchain','kb_attck','kb_pia','kb_cmp_airisk_pia','kb_cmp_siem_soar','kb_ctem','kb_asm']:
+    DETAIL[_k] = [(_D24, []), (_TB1224, [])]
+for _k in ['sec_ransom','sec_apt','sec_ddos','sec_forensic','kb_aipriv_risk','kb_dp','kb_fl','kb_he_type']:
+    DETAIL[_k] = [(_D24, []), (_TB1224, [])] + list(DETAIL.get(_k) or [])
+for _k in ['kb_pet','kb_sdg','kb_mpc','kb_zkp','kb_confcomp']:
+    DETAIL[_k] = [(_D24, [])] + list(DETAIL.get(_k) or [])

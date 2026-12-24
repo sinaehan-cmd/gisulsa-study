@@ -627,3 +627,13 @@ for _t in TOPICS:
 _UPD_AO = {t['id'] for t in TOPICS_AO_UPD}
 TOPICS = [t for t in TOPICS if t['id'] not in _UPD_AO] + TOPICS_AO_UPD + TOPICS_AO_NEW
 RECENT = [t['id'] for t in TOPICS_AO_NEW + TOPICS_AO_UPD]
+# 12/24 저녁 저장 — 오늘 공부(랜섬웨어 · APT·킬체인·ATT&CK · DDoS · 디지털 포렌식 · AI 프라이버시 리스크·PIA · SIEM/SOAR·ASM·CTEM · PET 복습) + 두음 탭 새 두음 2개(비가불교·신원하측봉) · 매일 보강(대상 없음)
+import copy as _copy_ap
+from kb_v18_ap import TOPICS_AP_NEW, PATCH_AP
+TOPICS_AP_UPD = []
+for _t in TOPICS:
+    if _t['id'] in PATCH_AP:
+        _c = _copy_ap.deepcopy(_t); PATCH_AP[_t['id']](_c); TOPICS_AP_UPD.append(_c)
+_UPD_AP = {t['id'] for t in TOPICS_AP_UPD}
+TOPICS = [t for t in TOPICS if t['id'] not in _UPD_AP] + TOPICS_AP_UPD + TOPICS_AP_NEW
+RECENT = [t['id'] for t in TOPICS_AP_NEW + TOPICS_AP_UPD]
