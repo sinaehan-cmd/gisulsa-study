@@ -62,7 +62,8 @@ def export(cards, ver):
         jk = _jk_load(items)
     except Exception as e:
         print('jk parse failed', e); jk = []
-    return {'ver': ver, 'cards': items, 'dueum': dueum, 'dueumSkipped': skipped, 'jk': jk}
+    from flow_parse import load as _flow_load   # 12/25 🧭 순서표
+    return {'ver': ver, 'cards': items, 'dueum': dueum, 'dueumSkipped': skipped, 'jk': jk, 'flow': _flow_load()}
 
 
 def write(cards, ver, app_dir):
