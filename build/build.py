@@ -534,6 +534,14 @@ import patch_mobile
 for _o, _n in patch_mobile.PAIRS:
     assert s.count(_o) == 1, 'mobile ' + _o[:40]
     s = s.replace(_o, _n, 1)
+# 12/25: 👁 초간단 앞면 = 정의 · 두음 · 핵심 키워드/순서 (build/patch_face.py · build/face_data.py)
+import patch_face
+_face = patch_face.make(cards)
+for _o, _n2 in patch_face.pairs(_face):
+    assert s.count(_o) == 1, 'face ' + _o[:40]
+    s = s.replace(_o, _n2, 1)
+_upd['face'] = _face
+open(os.path.join(os.path.dirname(os.path.abspath(out)), 'update.json'), 'w', encoding='utf-8').write(json.dumps(_upd, ensure_ascii=False))
 open(out, 'w', encoding='utf-8').write(s)
 print('patched', len(patched), 'added', len(added))
 print('added:', ', '.join(added))
