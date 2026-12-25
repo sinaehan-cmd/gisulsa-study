@@ -637,3 +637,13 @@ for _t in TOPICS:
 _UPD_AP = {t['id'] for t in TOPICS_AP_UPD}
 TOPICS = [t for t in TOPICS if t['id'] not in _UPD_AP] + TOPICS_AP_UPD + TOPICS_AP_NEW
 RECENT = [t['id'] for t in TOPICS_AP_NEW + TOPICS_AP_UPD]
+# 12/25 저녁 저장 — 오늘 공부(ISMS-P 수립·운영/인증 절차 · 간편·강화인증 · 정보통신망법 개정 · PQC · 암호 민첩성) + 복습(랜섬웨어 공격 흐름 · ASI06·09·10 · 파인튜닝/PEFT) · 새 두음 없음 · 매일 보강(대상 없음)
+import copy as _copy_aq
+from kb_v18_aq import TOPICS_AQ_NEW, PATCH_AQ
+TOPICS_AQ_UPD = []
+for _t in TOPICS:
+    if _t['id'] in PATCH_AQ:
+        _c = _copy_aq.deepcopy(_t); PATCH_AQ[_t['id']](_c); TOPICS_AQ_UPD.append(_c)
+_UPD_AQ = {t['id'] for t in TOPICS_AQ_UPD}
+TOPICS = [t for t in TOPICS if t['id'] not in _UPD_AQ] + TOPICS_AQ_UPD + TOPICS_AQ_NEW
+RECENT = [t['id'] for t in TOPICS_AQ_NEW + TOPICS_AQ_UPD]

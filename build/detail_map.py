@@ -406,3 +406,17 @@ for _k in ['sec_ransom','sec_apt','sec_ddos','sec_forensic','kb_aipriv_risk','kb
     DETAIL[_k] = [(_D24, []), (_TB1224, [])] + list(DETAIL.get(_k) or [])
 for _k in ['kb_pet','kb_sdg','kb_mpc','kb_zkp','kb_confcomp']:
     DETAIL[_k] = [(_D24, [])] + list(DETAIL.get(_k) or [])
+# 12/25 — ISMS-P·망법·PQC·암호 민첩성 MD + 복습(연합학습·파인튜닝·ASI)
+_D25 = '2026-12-25_정보보안_ISMS-P·PQC·암호민첩성.md'
+_TB1225 = '교재_20261225 (보안)'
+for _k in ['kb_isms_operate','kb_isms_cert','kb_cmp_isms_simple','kb_netact26','kb_crypto_agility']:
+    DETAIL[_k] = [(_D25, []), (_TB1225, [])]
+for _k in ['sec_cmp_isms','sec_ismsp_criteria','sec_isms_target','kb_leak_case','sec_pqc','sec_cmp_qkdpqc']:
+    DETAIL[_k] = [(_D25, []), (_TB1225, [])] + list(DETAIL.get(_k) or [])
+for _k in ['kb_fl','kb_ft','kb_ftext','kb_owasp_asi26']:
+    DETAIL[_k] = [(_D25, [])] + list(DETAIL.get(_k) or [])
+# 12/24 수업 복습 HTML(12/24 저장 뒤에 올라옴) — 12/24 카드 맨 앞
+_H24 = '2026-12-24_정보보안_수업복습.html'
+for _k in ['kb_killchain','kb_attck','kb_pia','kb_cmp_airisk_pia','kb_cmp_siem_soar','kb_ctem','kb_asm','sec_ransom','sec_apt','sec_ddos','sec_forensic',
+           'kb_aipriv_risk','kb_dp','kb_fl','kb_he_type','kb_pet','kb_sdg','kb_mpc','kb_zkp','kb_confcomp']:
+    DETAIL[_k] = [(_H24, [])] + list(DETAIL.get(_k) or [])
