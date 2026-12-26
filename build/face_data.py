@@ -288,6 +288,8 @@ kb_leak_case: 권한관리 부실|이상행위 미탐지|형식적 인증|최소
 kb_ft: 사전학습 모델|가중치 최적화|Full FT|LoRA|QLoRA|RLHF|망각
 kb_owasp_asi26: 위임받은 권한|자율적 목표 달성|도구 실행|협업
 kb_cmp_isms_simple: 소규모 ↔ 고위험 사업자|비용·인력 부담 완화 ↔ 인증 실효성 강화|기준 완화 ↔ 기술심사 강화
+kb_cmp_modfab: 기존 메시지 무단 수정 ↔ 송신자 가장·가짜 메시지 생성|무결성 ↔ 인증성|인증된 해시/MAC·서명 ↔ MAC·전자서명
+kb_hndl: 암호화된 데이터 선수집|미래 해독|장기 기밀 데이터|쇼어 알고리즘|PQC|암호 민첩성
 """
 FACE = {}
 for _l in _T.strip().split('\n'):

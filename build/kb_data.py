@@ -647,3 +647,13 @@ for _t in TOPICS:
 _UPD_AQ = {t['id'] for t in TOPICS_AQ_UPD}
 TOPICS = [t for t in TOPICS if t['id'] not in _UPD_AQ] + TOPICS_AQ_UPD + TOPICS_AQ_NEW
 RECENT = [t['id'] for t in TOPICS_AQ_NEW + TOPICS_AQ_UPD]
+# 12/26 저녁 저장 — 오늘 공부(보안 1교시 10문제 + 주간 필수 토픽 인출): 변조 vs 위조 · HNDL 추가, NHI 새 두음(등권모회폐) 등 보강 11장 · 매일 보강(대상 없음)
+import copy as _copy_ar
+from kb_v18_ar import TOPICS_AR_NEW, PATCH_AR
+TOPICS_AR_UPD = []
+for _t in TOPICS:
+    if _t['id'] in PATCH_AR:
+        _c = _copy_ar.deepcopy(_t); PATCH_AR[_t['id']](_c); TOPICS_AR_UPD.append(_c)
+_UPD_AR = {t['id'] for t in TOPICS_AR_UPD}
+TOPICS = [t for t in TOPICS if t['id'] not in _UPD_AR] + TOPICS_AR_UPD + TOPICS_AR_NEW
+RECENT = [t['id'] for t in TOPICS_AR_NEW + TOPICS_AR_UPD]

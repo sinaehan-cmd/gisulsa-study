@@ -420,3 +420,12 @@ _H24 = '2026-12-24_정보보안_수업복습.html'
 for _k in ['kb_killchain','kb_attck','kb_pia','kb_cmp_airisk_pia','kb_cmp_siem_soar','kb_ctem','kb_asm','sec_ransom','sec_apt','sec_ddos','sec_forensic',
            'kb_aipriv_risk','kb_dp','kb_fl','kb_he_type','kb_pet','kb_sdg','kb_mpc','kb_zkp','kb_confcomp']:
     DETAIL[_k] = [(_H24, [])] + list(DETAIL.get(_k) or [])
+# 12/26 — 보안 주간 복습 MD
+_D26 = '2026-12-26_정보보안_제로트러스트·PET·ISMS-P.md'
+_D25H = '2026-12-25_정보보안_ISMS-P·PQC·암호민첩성.md'
+DETAIL['kb_cmp_modfab'] = [(_D26, [])]
+DETAIL['kb_hndl'] = [(_D26, []), (_D25H, [])]
+for _k in ['kb_nhi','kb_asm','kb_ctem','kb_cmp_secfor_secby','sec_access','kb_dp','kb_mpc','kb_fl','kb_attck','sec_ransom','kb_owasp_asi26',
+           'kb_zerotrust','kb_n2sf','kb_cmp_rbac_abac','sec_cmp_blpbiba','kb_pet','kb_he_type','kb_zkp','kb_confcomp','kb_sdg',
+           'sec_apt','kb_killchain','sec_ddos','sec_forensic','kb_cmp_siem_soar','sec_pqc','sec_ismsp_criteria','kb_isms_operate','kb_isms_cert','sec_isms_target']:
+    DETAIL[_k] = [(_D26, [])] + list(DETAIL.get(_k) or [])
