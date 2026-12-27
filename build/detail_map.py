@@ -429,3 +429,10 @@ for _k in ['kb_nhi','kb_asm','kb_ctem','kb_cmp_secfor_secby','sec_access','kb_dp
            'kb_zerotrust','kb_n2sf','kb_cmp_rbac_abac','sec_cmp_blpbiba','kb_pet','kb_he_type','kb_zkp','kb_confcomp','kb_sdg',
            'sec_apt','kb_killchain','sec_ddos','sec_forensic','kb_cmp_siem_soar','sec_pqc','sec_ismsp_criteria','kb_isms_operate','kb_isms_cert','sec_isms_target']:
     DETAIL[_k] = [(_D26, [])] + list(DETAIL.get(_k) or [])
+# 12/27 — 학원 보안 모의 복기 MD
+_D27 = '2026-12-27_정보보안_ASI·접근통제·SIEM-SOAR.md'
+for _k in ['kb_aer','kb_ai_purple','kb_cmp_ecc_rsa','kb_safemeasure']:
+    DETAIL[_k] = [(_D27, [])]
+for _k in ['kb_cmp_siem_soar','kb_nhi','sec_cmp_blpbiba','sec_access','kb_owasp_asi26','kb_ai_pentest','kb_ai_autodef',
+           'sec_vpn','sec_cmp_ipsecssl','kb_pseudo_tech','kb_asm','kb_cmp_pentest']:
+    DETAIL[_k] = [(_D27, [])] + list(DETAIL.get(_k) or [])

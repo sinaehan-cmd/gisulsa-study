@@ -657,3 +657,13 @@ for _t in TOPICS:
 _UPD_AR = {t['id'] for t in TOPICS_AR_UPD}
 TOPICS = [t for t in TOPICS if t['id'] not in _UPD_AR] + TOPICS_AR_UPD + TOPICS_AR_NEW
 RECENT = [t['id'] for t in TOPICS_AR_NEW + TOPICS_AR_UPD]
+# 12/27 저녁 저장 — 오늘 공부(학원 보안 모의 1교시 8문제 · 2교시 3문제): AER · AI 퍼플팀 · ECC vs RSA · 개인정보 안전성 확보조치 추가, 접근통제 모델·ASI 접점 등 보강 8장 · 기밀 컴퓨팅 관계도 · 새 두음 없음 · 매일 보강(대상 없음)
+import copy as _copy_as
+from kb_v18_as import TOPICS_AS_NEW, PATCH_AS
+TOPICS_AS_UPD = []
+for _t in TOPICS:
+    if _t['id'] in PATCH_AS:
+        _c = _copy_as.deepcopy(_t); PATCH_AS[_t['id']](_c); TOPICS_AS_UPD.append(_c)
+_UPD_AS = {t['id'] for t in TOPICS_AS_UPD}
+TOPICS = [t for t in TOPICS if t['id'] not in _UPD_AS] + TOPICS_AS_UPD + TOPICS_AS_NEW
+RECENT = [t['id'] for t in TOPICS_AS_NEW + TOPICS_AS_UPD]
