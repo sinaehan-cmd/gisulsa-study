@@ -436,3 +436,11 @@ for _k in ['kb_aer','kb_ai_purple','kb_cmp_ecc_rsa','kb_safemeasure']:
 for _k in ['kb_cmp_siem_soar','kb_nhi','sec_cmp_blpbiba','sec_access','kb_owasp_asi26','kb_ai_pentest','kb_ai_autodef',
            'sec_vpn','sec_cmp_ipsecssl','kb_pseudo_tech','kb_asm','kb_cmp_pentest']:
     DETAIL[_k] = [(_D27, [])] + list(DETAIL.get(_k) or [])
+# 12/28 — DB 정규화·무결성·반정규화·모델링·CRUD MD + 교재
+_D28 = '2026-12-28_DB_정규화·무결성·데이터모델링.md'
+_TB1228 = '교재_20261228 (DB·보안)'
+for _k in ['kb_fd','kb_integrity','kb_dmodel','kb_cmp_identrel','kb_crud']:
+    DETAIL[_k] = [(_D28, []), (_TB1228, [])]
+DETAIL['kb_entity'] = [(_D28, [])]
+for _k in ['w141db_norm','w141db_denorm','w141db_cmp_norm']:
+    DETAIL[_k] = [(_D28, []), (_TB1228, [])] + list(DETAIL.get(_k) or [])

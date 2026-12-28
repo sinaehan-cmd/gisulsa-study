@@ -294,6 +294,12 @@ kb_aer: 노출 식별|위험 우선순위|승인된 교정|효과 검증·피드
 kb_ai_purple: 레드팀 + 블루팀 협업|위험 시나리오|통제 평가|결과 공유|개선 반복
 kb_cmp_ecc_rsa: 타원곡선 이산대수 문제 ↔ 큰 정수 소인수분해|짧은 키 ↔ 긴 키|쇼어 알고리즘|PQC 전환
 kb_safemeasure: 제29조|내부 관리계획|접근통제|암호화|접속기록 보관·점검|악성프로그램 방지|물리적 보호
+kb_fd: X→Y|완전 함수 종속|부분 함수 종속|이행 함수 종속
+kb_integrity: 개체 무결성|참조 무결성|도메인 무결성|RESTRICT|CASCADE|SET NULL
+kb_dmodel: 개념적 → 논리적 → 물리적|엔티티|속성|관계|정규화|반정규화
+kb_entity: 유일 식별자|복수 인스턴스|유형·개념·사건|기본·중심·행위
+kb_cmp_identrel: 자식 PK에 포함 ↔ 일반 FK|실선 ↔ 점선|주문→주문상세 ↔ 부서→사원
+kb_crud: 업무 × 엔티티|Create|Read|Update|Delete|C 누락|미사용 엔티티
 """
 FACE = {}
 for _l in _T.strip().split('\n'):

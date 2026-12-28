@@ -667,3 +667,13 @@ for _t in TOPICS:
 _UPD_AS = {t['id'] for t in TOPICS_AS_UPD}
 TOPICS = [t for t in TOPICS if t['id'] not in _UPD_AS] + TOPICS_AS_UPD + TOPICS_AS_NEW
 RECENT = [t['id'] for t in TOPICS_AS_NEW + TOPICS_AS_UPD]
+# 12/28 저녁 저장 — 오늘 공부(정규화 · 무결성 · 반정규화 · 데이터 모델링 · CRUD): 함수 종속 · 무결성 · 모델링 · 엔티티 · 식별/비식별 · CRUD 추가, 정규화·반정규화·비교·NHI 보강 · 새 두음 없음 · 매일 보강(대상 없음)
+import copy as _copy_at
+from kb_v18_at import TOPICS_AT_NEW, PATCH_AT
+TOPICS_AT_UPD = []
+for _t in TOPICS:
+    if _t['id'] in PATCH_AT:
+        _c = _copy_at.deepcopy(_t); PATCH_AT[_t['id']](_c); TOPICS_AT_UPD.append(_c)
+_UPD_AT = {t['id'] for t in TOPICS_AT_UPD}
+TOPICS = [t for t in TOPICS if t['id'] not in _UPD_AT] + TOPICS_AT_UPD + TOPICS_AT_NEW
+RECENT = [t['id'] for t in TOPICS_AT_NEW + TOPICS_AT_UPD]
