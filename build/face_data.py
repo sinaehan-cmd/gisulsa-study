@@ -4,6 +4,22 @@
 #  FLOW: 카드 id → 순서표(build/src/순서표.csv) 토픽 이름. 이 카드는 🔑 대신 🧭 순서(걸 단어)가 나온다. 순서표가 바뀌면 자동으로 따라간다.
 #  둘 다 없는 카드(저녁 저장이 새로 넣은 카드 포함)는 kw 앞쪽에서 자동으로 5개를 고른다. 직접 고르려면 여기 한 줄 추가.
 FLOW = {
+    'kb_physical': '피지컬 AI 동작 흐름',
+    'kb_modrag': 'Modular RAG 구성',
+    'kb_aiact': 'AI 기본법 사업자 의무',
+    'kb_cmp_isms_simple': 'ISMS 인증 3단계 (2026 개편)',
+    'kb_ctem': 'CTEM 5단계',
+    'kb_pseudo_tech': '가명처리 기법',
+    'kb_sla_cloud': '클라우드 SLA 항목',
+    'kb_reqmgmt': '요구사항 관리 절차',
+    'kb_sqa': 'SW 품질보증(SQA) 절차',
+    'kb_atam': 'ATAM 평가 절차',
+    'kb_zdd': '무중단 배포 방식',
+    'kb_wbs': 'WBS 작성 절차',
+    'kb_riskmgmt': '프로젝트 위험관리 절차',
+    'kb_anova': '분산분석(ANOVA) 절차',
+    'kb_hyptest': '가설검정 절차',
+    'kb_regression': '회귀분석 절차',
     'kb_fl': '연합학습',
     'kb_isms_operate': 'ISMS-P 수립·운영 과정',
     'kb_isms_cert': 'ISMS-P 인증 절차',
