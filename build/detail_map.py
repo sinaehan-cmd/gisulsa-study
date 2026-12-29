@@ -444,3 +444,8 @@ for _k in ['kb_fd','kb_integrity','kb_dmodel','kb_cmp_identrel','kb_crud']:
 DETAIL['kb_entity'] = [(_D28, [])]
 for _k in ['w141db_norm','w141db_denorm','w141db_cmp_norm']:
     DETAIL[_k] = [(_D28, []), (_TB1228, [])] + list(DETAIL.get(_k) or [])
+# 12/29 — DB 트랜잭션·격리수준·병행제어·회복 MD + 교재
+_D29 = '2026-12-29_DB_트랜잭션·병행제어·회복.md'
+_TB1229 = '교재_20261229 (DB)'
+for _k in ['kb_mvcc','kb_tso','kb_occ','w141db_tx','w141db_txstate','w141db_isolation','w141db_cc','w141db_2pl','w141db_recovery','w141db_cmp_update','os_deadlock']:
+    DETAIL[_k] = [(_D29, []), (_TB1229, [])] + list(DETAIL.get(_k) or [])

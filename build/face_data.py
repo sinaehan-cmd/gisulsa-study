@@ -316,6 +316,9 @@ kb_dmodel: 개념적 → 논리적 → 물리적|엔티티|속성|관계|정규�
 kb_entity: 유일 식별자|복수 인스턴스|유형·개념·사건|기본·중심·행위
 kb_cmp_identrel: 자식 PK에 포함 ↔ 일반 FK|실선 ↔ 점선|주문→주문상세 ↔ 부서→사원
 kb_crud: 업무 × 엔티티|Create|Read|Update|Delete|C 누락|미사용 엔티티
+kb_mvcc: 다중 버전|스냅샷 조회|읽기/쓰기 경합 감소|SCN|UNDO|쓰기 충돌 가능
+kb_tso: TS(T)|RTS(X)|WTS(X)|철회·재시작|교착 없음|기아 가능
+kb_occ: Read → Validation → Write|임시 작업 공간|낮은 충돌|철회·재시작|재처리 비용
 """
 FACE = {}
 for _l in _T.strip().split('\n'):

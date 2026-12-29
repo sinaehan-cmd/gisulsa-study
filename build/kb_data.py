@@ -677,3 +677,14 @@ for _t in TOPICS:
 _UPD_AT = {t['id'] for t in TOPICS_AT_UPD}
 TOPICS = [t for t in TOPICS if t['id'] not in _UPD_AT] + TOPICS_AT_UPD + TOPICS_AT_NEW
 RECENT = [t['id'] for t in TOPICS_AT_NEW + TOPICS_AT_UPD]
+
+# 12/29 저녁 저장 — 오늘 공부(트랜잭션·ACID · 격리수준 · 병행제어 · 교착상태 · 회복기법): MVCC · 타임스탬프 순서 기법 · 낙관적 검증 추가, 보강 13장(12/28 MD 보완분·두음 탭 새 확정 두음 포함) · 매일 보강(대상 없음)
+import copy as _copy_au
+from kb_v18_au import TOPICS_AU_NEW, PATCH_AU
+TOPICS_AU_UPD = []
+for _t in TOPICS:
+    if _t['id'] in PATCH_AU:
+        _c = _copy_au.deepcopy(_t); PATCH_AU[_t['id']](_c); TOPICS_AU_UPD.append(_c)
+_UPD_AU = {t['id'] for t in TOPICS_AU_UPD}
+TOPICS = [t for t in TOPICS if t['id'] not in _UPD_AU] + TOPICS_AU_UPD + TOPICS_AU_NEW
+RECENT = [t['id'] for t in TOPICS_AU_NEW + TOPICS_AU_UPD]
