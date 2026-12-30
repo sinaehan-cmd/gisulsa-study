@@ -8,7 +8,7 @@ import os, re, csv, hashlib
 SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'src', '키워드.csv')
 
 
-SUBJ_RULES = [(r'AI 컨텍스트 플랫폼|AI 안경', '디지털서비스'), (r'^AI|인공지능|생성형 AI|LLM|앙상블|ROC', 'AI'), (r'DBMS|SQL|데이터베이스|옵티마이저|CRUD', '데이터베이스'),
+SUBJ_RULES = [(r'AI 컨텍스트 플랫폼|AI 안경', '디지털서비스'), (r'^AI|인공지능|생성형 AI|LLM|앙상블|ROC', 'AI'), (r'DBMS|SQL|데이터베이스|옵티마이저|CRUD|인덱스|해싱|DB 분할|분산DB|샤딩|CAP이론|지식그래프', '데이터베이스'),
               (r'접근제어|인증|암호|보안|SIEM|SOAR', '보안'), (r'감리|PMO|SW ', 'SW공학')]
 SRC_SUBJ = {'DS': '디지털서비스', 'AI': 'AI', 'SW': 'SW공학', 'DB': '데이터베이스', '보안': '보안', 'CAOS': 'CA/OS', '경영': 'IT경영', 'NW': '네트워크'}
 

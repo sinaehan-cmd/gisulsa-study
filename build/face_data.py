@@ -319,6 +319,22 @@ kb_crud: 업무 × 엔티티|Create|Read|Update|Delete|C 누락|미사용 엔티
 kb_mvcc: 다중 버전|스냅샷 조회|읽기/쓰기 경합 감소|SCN|UNDO|쓰기 충돌 가능
 kb_tso: TS(T)|RTS(X)|WTS(X)|철회·재시작|교착 없음|기아 가능
 kb_occ: Read → Validation → Write|임시 작업 공간|낮은 충돌|철회·재시작|재처리 비용
+kb_index: 검색키|접근 경로|B+Tree|Hash|클러스터드|논클러스터드
+kb_cmp_btree_hash: 균형 트리 ↔ 해시 버킷|비교 탐색 ↔ 계산 접근|O(log N) ↔ 평균 O(1)|범위 검색 ↔ 동등 검색
+kb_cmp_cluster: 실제 데이터 ↔ 참조 정보|키 순서 ↔ 별도 저장|1개 ↔ 여러 개|정렬·범위 ↔ 다양한 조건
+kb_exthash: 전역 깊이(GD)|지역 깊이(LD)|버킷 분할|디렉터리 2배 확장|LD=GD
+kb_dbtune: 설계·구조|SQL·실행계획|시스템·환경|응답시간|처리량
+kb_optimizer: 실행계획 선택|RBO = 규칙|CBO = 통계·비용|통계 최신화|실행계획 검증
+kb_hint: 접근 경로(INDEX·FULL)|조인 순서(LEADING)|조인 방식(USE_NL·USE_HASH)|실행계획 검증
+kb_ddb: 분할 방향|분할 방법|투명성 5|샤드 키|핫스팟|재배치
+kb_cmp_hvpart: 행 ↔ 열|Selection ↔ Projection|UNION ↔ 키 기반 JOIN|데이터 편중 ↔ 조인 비용
+kb_sharding: Range|List|Hash|Directory|샤드 키|핫스팟
+kb_cmp_part_shard: 단일 DB 내부 ↔ 여러 DB 서버|조회 범위 축소 ↔ 부하 분산|DB 내부 처리 ↔ 교차 샤드 조인
+kb_ddb_transp: 위치|분할|중복(복제)|장애|병행
+kb_base: Basically Available|Soft State|Eventual Consistency
+kb_kg: 개체·관계·속성|RDF 트리플|개체 추출 → 관계 추출 → 개체 정합|SPARQL|Cypher
+kb_cmp_onto_kg: 의미·규칙 설계도 ↔ 사실 연결망|OWL ↔ RDF 트리플|추론 ↔ 검색·추천
+kb_graphrag: 지식그래프 검색|개체·관계·경로|문맥(근거) 제공|LLM 답변 생성
 """
 FACE = {}
 for _l in _T.strip().split('\n'):

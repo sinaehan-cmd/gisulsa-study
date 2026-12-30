@@ -688,3 +688,14 @@ for _t in TOPICS:
 _UPD_AU = {t['id'] for t in TOPICS_AU_UPD}
 TOPICS = [t for t in TOPICS if t['id'] not in _UPD_AU] + TOPICS_AU_UPD + TOPICS_AU_NEW
 RECENT = [t['id'] for t in TOPICS_AU_NEW + TOPICS_AU_UPD]
+
+# 12/30 저녁 저장 — 오늘 공부(인덱스·해싱 · 튜닝/옵티마이저/힌트 · 분산 DB·샤딩·투명성 · NoSQL·CAP·BASE · 지식그래프·온톨로지·GraphRAG): 추가 16장 · 보강 6장 · 새 두음 없음 · 매일 보강(대상 없음)
+import copy as _copy_av
+from kb_v18_av import TOPICS_AV_NEW, PATCH_AV
+TOPICS_AV_UPD = []
+for _t in TOPICS:
+    if _t['id'] in PATCH_AV:
+        _c = _copy_av.deepcopy(_t); PATCH_AV[_t['id']](_c); TOPICS_AV_UPD.append(_c)
+_UPD_AV = {t['id'] for t in TOPICS_AV_UPD}
+TOPICS = [t for t in TOPICS if t['id'] not in _UPD_AV] + TOPICS_AV_UPD + TOPICS_AV_NEW
+RECENT = [t['id'] for t in TOPICS_AV_NEW + TOPICS_AV_UPD]

@@ -449,3 +449,10 @@ _D29 = '2026-12-29_DB_트랜잭션·병행제어·회복.md'
 _TB1229 = '교재_20261229 (DB)'
 for _k in ['kb_mvcc','kb_tso','kb_occ','w141db_tx','w141db_txstate','w141db_isolation','w141db_cc','w141db_2pl','w141db_recovery','w141db_cmp_update','os_deadlock']:
     DETAIL[_k] = [(_D29, []), (_TB1229, [])] + list(DETAIL.get(_k) or [])
+# 12/30 — DB 인덱스·튜닝·분산 DB·NoSQL·CAP·지식그래프 MD + 교재
+_D30 = '2026-12-30_DB_인덱스·해싱.md'
+_TB1230 = '교재_20261230 (DB)'
+for _k in ['kb_index','kb_cmp_btree_hash','kb_cmp_cluster','kb_exthash','kb_dbtune','kb_optimizer','kb_hint','kb_ddb','kb_cmp_hvpart','kb_sharding',
+           'kb_cmp_part_shard','kb_ddb_transp','kb_base','kb_kg','kb_cmp_onto_kg','kb_graphrag',
+           'w141db_nosql','w141db_nosqlmodel','w141db_cmp_rdb_nosql','w141db_cap','kb_ontology','kb_cmp_onto_rdb']:
+    DETAIL[_k] = [(_D30, []), (_TB1230, [])] + list(DETAIL.get(_k) or [])
