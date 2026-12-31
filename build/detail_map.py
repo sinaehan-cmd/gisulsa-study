@@ -456,3 +456,14 @@ for _k in ['kb_index','kb_cmp_btree_hash','kb_cmp_cluster','kb_exthash','kb_dbtu
            'kb_cmp_part_shard','kb_ddb_transp','kb_base','kb_kg','kb_cmp_onto_kg','kb_graphrag',
            'w141db_nosql','w141db_nosqlmodel','w141db_cmp_rdb_nosql','w141db_cap','kb_ontology','kb_cmp_onto_rdb']:
     DETAIL[_k] = [(_D30, []), (_TB1230, [])] + list(DETAIL.get(_k) or [])
+# 12/31 — DB 인덱스·해싱·옵티마이저 복습 MD · XGBoost MD + 교재
+_D31 = '2026-12-31_DB_인덱스·해싱·옵티마이저.md'
+_X31 = '2026-12-31_AI_XGBoost.md'
+_TB1231 = '교재_20261231 (DB)'
+DETAIL['kb_xgboost'] = [(_X31, [])] + list(DETAIL.get('kb_boosting') or [])
+DETAIL['kb_boosting'] = [(_X31, [])] + list(DETAIL.get('kb_boosting') or [])
+DETAIL['kb_cmp_rbo_cbo'] = [(_D31, []), (_D30, []), (_TB1230, [])]
+for _k in ['kb_index','kb_cmp_cluster','kb_exthash','kb_optimizer','kb_hint','w141db_denorm','kb_ontology','kb_kg']:
+    DETAIL[_k] = [(_D31, [])] + list(DETAIL.get(_k) or [])
+for _k in ['kb_vectordb','kb_hnsw','kb_ivf','kb_cmp_hnsw_ivf','kb_ann']:
+    DETAIL[_k] = [(_TB1231, [])] + list(DETAIL.get(_k) or [])
