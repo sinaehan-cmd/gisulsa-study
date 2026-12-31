@@ -29,6 +29,35 @@ dict(new=True, subject='데이터베이스', fmt=3, mnem='', id='kb_cmp_rbo_cbo'
       ('환경 변화', '반영 어려움', '최신 통계 반영'),
       ('장점', '단순·예측 가능', '환경별 최적화'),
       ('한계', '데이터 변화 대응 부족', '통계·추정 오차')]),
+
+# 12/31 밤 추가 — 로로와 프로젝트 채팅에서 말로 공부한 데이터 레이크 (근거: 교재_20261231 3막 · 순서표 51~55행)
+dict(new=True, subject='데이터베이스', fmt=3, mnem='', id='kb_datalake', imp='상', related=['kb_cmp_lake_dw', 'w141db_dgov', 'w141db_mdm'],
+  title='데이터 레이크 (Data Lake)', en='139회 2교시',
+  defn='다양한 형식의 원천 데이터를 원본 그대로 보관하고 읽을 때 스키마를 적용해 분석하는 저장소',
+  kw='원본 그대로 저장 · 정형·비정형 · Schema-on-Read(스키마 온 리드) · ELT · Raw → 정제 → Curated · 수집(배치·CDC·스트림) · 카탈로그 · 리니지 · 데이터 스웜프 · 오너·스튜어드 · DQM · 접근통제 · 보존·폐기',
+  pair='레이크 = 저장·활용 구조 / 거버넌스 = 기준·책임을 정하는 관리 체계 · 관리되면 레이크 / 방치되면 스웜프(데이터 늪) · 카탈로그 = 무엇이 어디에 / 리니지 = 어디서 와서 어떻게 변화',
+  kb=[('저장', '원본 그대로 · 정형·비정형', '다양한 형식의 원천 데이터 보관'),
+      ('스키마', 'Schema-on-Read', '넣을 때가 아니라 읽을 때 구조 적용'),
+      ('6계층', '소스 · 수집 · 저장 · 처리 · 카탈로그/거버넌스 · 소비', '수집 = 배치·CDC·스트림, 소비 = BI·AI'),
+      ('저장 영역', 'Raw → 정제 → Curated', '원본 → 정제 → 활용 영역'),
+      ('데이터 스웜프', '관리 없이 방치된 레이크', '무엇이 있는지 몰라 못 쓰는 데이터 늪'),
+      ('스웜프 방지 ①', '메타데이터 부재 → 카탈로그', ''),
+      ('스웜프 방지 ②', '소유자 없음 → 오너·스튜어드', ''),
+      ('스웜프 방지 ③', '출처 불명 → 리니지', ''),
+      ('스웜프 방지 ④', '중복·결측 → DQM', ''),
+      ('스웜프 방지 ⑤', '방치 → 보존·폐기', ''),
+      ('스웜프 방지 ⑥', '민감정보 노출 → 접근통제·감사', '')]),
+
+dict(new=True, subject='데이터베이스', fmt=3, mnem='', id='kb_cmp_lake_dw', imp='상', related=['kb_datalake'],
+  title='데이터 레이크 vs 데이터 웨어하우스', en='비교',
+  defn='레이크는 원본을 그대로 저장하고 읽을 때 스키마를 적용하며, 웨어하우스는 정제한 뒤 정해진 스키마에 맞춰 저장하는 저장소',
+  kw='원본 그대로 저장 vs 정제 후 저장 · Schema-on-Read vs Schema-on-Write · 정형·비정형 vs 정형 중심 · ELT vs ETL',
+  pair='온 리드 = 읽을 때 구조 / 온 라이트 = 쓸(저장할) 때 구조',
+  cmp=['데이터 레이크', '데이터 웨어하우스'],
+  kb=[('저장 방식', '원본 그대로 저장', '정제 후 저장'),
+      ('스키마', 'Schema-on-Read', 'Schema-on-Write'),
+      ('데이터', '정형·비정형', '정형 중심 [새로]'),
+      ('처리 순서', 'ELT', 'ETL [새로]')]),
 ]
 
 
@@ -113,7 +142,16 @@ def _p_shard(c):
     _add(c, '가용성·복구', '', [('고려: 가용성·복구', '복제 · 장애 대응 · 백업', '')])
 
 
-PATCH_AW = {'kb_cmp_hvpart': _p_hv, 'kb_cmp_part_shard': _p_ps, 'kb_sharding': _p_shard,
+def _p_gov(c):
+    _add(c, '의사결정권 · 변경 절차')
+
+
+def _p_mdm(c):
+    _add(c, '취합·병합 · 프로파일링 · 중복 제거')
+
+
+PATCH_AW = {'w141db_dgov': _p_gov, 'w141db_mdm': _p_mdm,
+            'kb_cmp_hvpart': _p_hv, 'kb_cmp_part_shard': _p_ps, 'kb_sharding': _p_shard,
             'kb_index': _p_index, 'kb_cmp_btree_hash': _p_bh, 'kb_cmp_cluster': _p_cl, 'kb_exthash': _p_hash,
             'kb_optimizer': _p_opt, 'kb_hint': _p_hint, 'w141db_denorm': _p_denorm, 'kb_ontology': _p_onto,
             'kb_kg': _p_kg, 'kb_hnsw': _p_hnsw}

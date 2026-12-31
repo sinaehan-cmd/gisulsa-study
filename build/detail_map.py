@@ -467,3 +467,5 @@ for _k in ['kb_index','kb_cmp_cluster','kb_exthash','kb_optimizer','kb_hint','w1
     DETAIL[_k] = [(_D31, [])] + list(DETAIL.get(_k) or [])
 for _k in ['kb_vectordb','kb_hnsw','kb_ivf','kb_cmp_hnsw_ivf','kb_ann']:
     DETAIL[_k] = [(_TB1231, [])] + list(DETAIL.get(_k) or [])
+for _k in ['kb_datalake','kb_cmp_lake_dw','w141db_dgov','w141db_mdm']:
+    DETAIL[_k] = [(_TB1231, [])] + list(DETAIL.get(_k) or [])
