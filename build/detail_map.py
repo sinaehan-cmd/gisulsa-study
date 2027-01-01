@@ -469,3 +469,9 @@ for _k in ['kb_vectordb','kb_hnsw','kb_ivf','kb_cmp_hnsw_ivf','kb_ann']:
     DETAIL[_k] = [(_TB1231, [])] + list(DETAIL.get(_k) or [])
 for _k in ['kb_datalake','kb_cmp_lake_dw','w141db_dgov','w141db_mdm']:
     DETAIL[_k] = [(_TB1231, [])] + list(DETAIL.get(_k) or [])
+# 1/1 — 벡터DB·NoSQL·데이터 거버넌스 MD
+_D0101 = '2027-01-01_DB_벡터DB·NoSQL·데이터거버넌스.md'
+DETAIL['kb_pq'] = [(_D0101, []), (_TB1231, [])]
+for _k in ['kb_vectordb','kb_hnsw','kb_ivf','kb_cmp_hnsw_ivf','kb_ann','w141db_nosql','w141db_nosqlmodel','w141db_dgov','w141db_mdm','w141db_masterdata',
+           'w141db_cmp_gov_mdm','kb_cmp_cluster','kb_ddb_transp']:
+    DETAIL[_k] = [(_D0101, [])] + list(DETAIL.get(_k) or [])

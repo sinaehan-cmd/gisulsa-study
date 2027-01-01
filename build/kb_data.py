@@ -712,3 +712,15 @@ for _t in TOPICS:
 _UPD_AW = {t['id'] for t in TOPICS_AW_UPD}
 TOPICS = [t for t in TOPICS if t['id'] not in _UPD_AW] + TOPICS_AW_UPD + TOPICS_AW_NEW
 RECENT = [t['id'] for t in TOPICS_AW_NEW + TOPICS_AW_UPD]
+
+
+# 1/1 저녁 저장 — 오늘 공부(벡터DB HNSW·IVF·PQ · NoSQL 패턴·절차 · 거버넌스·MDM · 투명성 · 샤딩): PQ 추가 · 보강 11장 · 1/1 확정 두음 4개를 카드에 연결 · 매일 보강(대상 없음)
+import copy as _copy_ax
+from kb_v18_ax import TOPICS_AX_NEW, PATCH_AX
+TOPICS_AX_UPD = []
+for _t in TOPICS:
+    if _t['id'] in PATCH_AX:
+        _c = _copy_ax.deepcopy(_t); PATCH_AX[_t['id']](_c); TOPICS_AX_UPD.append(_c)
+_UPD_AX = {t['id'] for t in TOPICS_AX_UPD}
+TOPICS = [t for t in TOPICS if t['id'] not in _UPD_AX] + TOPICS_AX_UPD + TOPICS_AX_NEW
+RECENT = [t['id'] for t in TOPICS_AX_NEW + TOPICS_AX_UPD]
