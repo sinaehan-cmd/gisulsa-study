@@ -8,6 +8,7 @@ import os, re, json
 HERE = os.path.dirname(os.path.abspath(__file__))
 SKIP_DIV = re.compile(r'목차|답안|틀$|두음|암기|노래|기출|헷갈|주의|❌|예$|예시|사례|숫자')
 MAX_ANS = 90
+GAME_SKIP = {'kb_aieth2020'}   # 1/1 시내 요청: 2020 윤리기준은 게임에서만 뺌(암기노트 카드는 그대로)
 
 
 def _rows(c):
@@ -44,7 +45,7 @@ def _rows(c):
 def export(cards, ver):
     items = []
     for c in cards:
-        if c.get('type') not in ('concept', 'compare'):
+        if c.get('type') not in ('concept', 'compare') or c.get('id') in GAME_SKIP:
             continue
         k, cmp = _rows(c)
         d = (c.get('def') or '').strip()
