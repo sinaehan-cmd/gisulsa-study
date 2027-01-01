@@ -248,7 +248,7 @@ kb_cmp_edge_cloud: 분산 처리 ↔ 집중 처리|저지연 ↔ 대규모·탄�
 kb_cmp_ensemble3: 독립·병렬 ↔ 순차 오류 보완 ↔ 메타 모델|분산 ↔ 편향 ↔ 결합 방법|복원추출 ↔ 오분류 가중치 ↔ OOF
 kb_cmp_pr_roc: 재현율-정밀도 ↔ 위양성률-재현율|PR-AUC ↔ ROC-AUC|불균형 데이터|임계값
 kb_worldmodel: 관측 인코딩|상태 표현|동역학|상태 전이|행동 조건|Sim2Real
-kb_aieth2020: 인간성(Humanity)|3대 기본원칙|10대 핵심요건|과기정통부
+kb_aieth2020: 옛 기준(2020)|답안에는 2026년판
 kb_aigov: 원칙·조직·프로세스|전 생애주기|ISO/IEC 42001|CAIO|AI 윤리위원회|영향평가
 kb_ensemble: 배깅|부스팅|스태킹|복원추출|분산|편향
 kb_overfitting: 일반화 성능 저하|높은 분산|조기 종료|데이터 수집·증강|교차검증|정규화 강화
@@ -340,6 +340,8 @@ kb_datalake: 원본 그대로 저장|정형·비정형|Schema-on-Read|카탈로�
 kb_cmp_lake_dw: 원본 그대로 저장 ↔ 정제 후 저장|Schema-on-Read ↔ Schema-on-Write|정형·비정형 ↔ 정형 중심
 kb_cmp_rbo_cbo: 사전 규칙 ↔ 추정 비용|통계 미사용 ↔ 건수·분포·선택도|규칙 우선순위 ↔ 후보 계획 비용 비교|단순·예측 가능 ↔ 환경별 최적화
 """
+# 옛 기준 카드 → 지금 기준 카드. 앞면에 외울 것 대신 안내와 버튼만 나옴(1/1)
+OLD = {'kb_aieth2020': ['옛 기준(2020) · 답안에는 2026년판', 'kb_aieth2026', '2026년판 카드 보기']}
 FACE = {}
 for _l in _T.strip().split('\n'):
     _i, _k = _l.split(': ', 1)
