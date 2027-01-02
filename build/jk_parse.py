@@ -57,5 +57,5 @@ def load(cards=None):
             continue
         out.append({'id': 'jk:' + hashlib.md5((topic + '|' + chunk).encode()).hexdigest()[:10],
                     'k': 'pick' if len(items) > 1 else 'one', 't': topic, 's': subj or _subject(topic, src, cards), 'q': chunk, 'a': items,
-                    'code': code, 'day': (src.split() or [''])[0], 'line': chunk + ' — ' + ' · '.join(items) + (' (' + code + ')' if code else '')})
+                    'code': code, 'src': src, 'learn': r[learn_i] if learn_i is not None else '', 'day': (src.split() or [''])[0], 'line': chunk + ' — ' + ' · '.join(items) + (' (' + code + ')' if code else '')})
     return out

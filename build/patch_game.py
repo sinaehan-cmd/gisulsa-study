@@ -64,7 +64,13 @@ def export(cards, ver):
     except Exception as e:
         print('jk parse failed', e); jk = []
     from flow_parse import load as _flow_load   # 12/25 🧭 순서표
-    return {'ver': ver, 'cards': items, 'dueum': dueum, 'dueumSkipped': skipped, 'jk': jk, 'flow': _flow_load()}
+    data = {'ver': ver, 'cards': items, 'dueum': dueum, 'dueumSkipped': skipped, 'jk': jk, 'flow': _flow_load()}
+    import game_focus                            # 1/2 ☀️ 오늘 것 · ⭐ 중요한 것 (배운 날 dt · 기출 회차 수 n)
+    try:
+        from kb_data import RECENT
+    except ImportError:
+        RECENT = []
+    return game_focus.add(data, ver, set(RECENT), {j['id']: j.pop('learn', '') for j in jk}, _dueum_memo())
 
 
 def write(cards, ver, app_dir):
@@ -103,6 +109,18 @@ setTimeout(()=>pullUpdate(false), 800);"""),
 import csv
 SUBJ_MAP = {'경영': 'IT경영', 'SW': 'SW공학', 'PM': '프로젝트관리', 'DB': '데이터베이스', '공통': 'IT경영'}
 CODE_OK = re.compile(r'^[가-힣A-Za-z0-9]{1,12}$')
+
+
+def _dueum_memo():
+    path = os.path.join(HERE, 'src', '두음.csv')
+    if not os.path.exists(path):
+        return {}
+    out = {}
+    for r in csv.reader(open(path, encoding='utf-8-sig', newline='')):
+        r = (r + [''] * 5)[:5]
+        if r[2].strip() and r[0].strip() not in ('과목', '규칙'):
+            out[re.sub(r'[\s·/]', '', r[2])] = (r[1].strip(), r[4])
+    return out
 
 
 def _seed_codes():
