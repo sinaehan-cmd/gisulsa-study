@@ -724,3 +724,15 @@ for _t in TOPICS:
 _UPD_AX = {t['id'] for t in TOPICS_AX_UPD}
 TOPICS = [t for t in TOPICS if t['id'] not in _UPD_AX] + TOPICS_AX_UPD + TOPICS_AX_NEW
 RECENT = [t['id'] for t in TOPICS_AX_NEW + TOPICS_AX_UPD]
+
+
+# 1/2 저녁 저장 — 오늘 공부(해싱 · 하이브리드 검색 · 데이터 레이크·스웜프 · 데이터 가치평가·자산화 · 벡터 검색·지식그래프 복습): 추가 6장 · 보강 8장 · 새 두음 없음(원시수를 카드에 연결) · 매일 보강(대상 없음)
+import copy as _copy_ay
+from kb_v18_ay import TOPICS_AY_NEW, PATCH_AY
+TOPICS_AY_UPD = []
+for _t in TOPICS:
+    if _t['id'] in PATCH_AY:
+        _c = _copy_ay.deepcopy(_t); PATCH_AY[_t['id']](_c); TOPICS_AY_UPD.append(_c)
+_UPD_AY = {t['id'] for t in TOPICS_AY_UPD}
+TOPICS = [t for t in TOPICS if t['id'] not in _UPD_AY] + TOPICS_AY_UPD + TOPICS_AY_NEW
+RECENT = [t['id'] for t in TOPICS_AY_NEW + TOPICS_AY_UPD]

@@ -475,3 +475,21 @@ DETAIL['kb_pq'] = [(_D0101, []), (_TB1231, [])]
 for _k in ['kb_vectordb','kb_hnsw','kb_ivf','kb_cmp_hnsw_ivf','kb_ann','w141db_nosql','w141db_nosqlmodel','w141db_dgov','w141db_mdm','w141db_masterdata',
            'w141db_cmp_gov_mdm','kb_cmp_cluster','kb_ddb_transp']:
     DETAIL[_k] = [(_D0101, [])] + list(DETAIL.get(_k) or [])
+
+# 1/2 — 해싱·하이브리드 검색 / 데이터 레이크 / 가치평가·자산화 / 벡터 검색·지식그래프 복습 MD
+_H0102 = '2027-01-02_DB_해싱·하이브리드검색.md'
+_L0102 = '2027-01-02_DB_데이터레이크·스웜프.md'
+_V0102 = '2027-01-02_DB_데이터가치평가·자산화.md'
+_G0102 = '2027-01-02_DB_벡터검색·지식그래프_복습.md'
+DETAIL['kb_datavalue'] = [(_V0102, [])]
+DETAIL['kb_dataasset'] = [(_V0102, [])]
+DETAIL['kb_hybridsearch'] = [(_H0102, [])]
+DETAIL['kb_hashing'] = [(_H0102, []), (_D30, [])]
+DETAIL['kb_cmp_hashing'] = [(_H0102, []), (_D30, [])]
+DETAIL['kb_cmp_vdb_kg'] = [(_G0102, [])]
+for _k in ['kb_exthash','kb_cmp_btree_hash','kb_index']:
+    DETAIL[_k] = [(_H0102, [])] + list(DETAIL.get(_k) or [])
+for _k in ['kb_datalake','kb_cmp_lake_dw']:
+    DETAIL[_k] = [(_L0102, [])] + list(DETAIL.get(_k) or [])
+for _k in ['kb_vectordb','kb_pq','kb_cmp_hnsw_ivf','kb_hnsw','kb_ivf','kb_ontology','kb_kg','kb_cmp_onto_kg']:
+    DETAIL[_k] = [(_G0102, [])] + list(DETAIL.get(_k) or [])
